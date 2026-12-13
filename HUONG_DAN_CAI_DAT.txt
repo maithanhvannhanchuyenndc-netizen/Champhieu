@@ -1,0 +1,55 @@
+ỨNG DỤNG "CHẤM PHIẾU" – CÀI LÊN ĐIỆN THOẠI (MIỄN PHÍ)
+=====================================================
+
+Thư mục này là một ứng dụng web cài được (PWA). Đưa lên một trang lưu trữ miễn phí một lần,
+sau đó mọi điện thoại mở địa chỉ đó và "Thêm vào màn hình chính" là dùng như app,
+chạy được cả khi không có mạng. Dữ liệu (kì thi, ảnh bài làm, điểm) lưu ngay trên từng máy.
+
+CÁC FILE (giữ nguyên tên, để chung một chỗ):
+  index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png,
+  icon-maskable-512.png, apple-touch-icon.png
+
+------------------------------------------------------------
+BƯỚC 1. ĐƯA LÊN MẠNG (làm 1 lần, trên máy tính) – chọn 1 trong 2 cách
+------------------------------------------------------------
+Cách A – GitHub Pages (miễn phí, lâu dài)
+  1. Vào github.com, tạo tài khoản (miễn phí).
+  2. Bấm dấu "+" góc trên → New repository → đặt tên, ví dụ: champhieu
+     → chọn Public → Create repository.
+  3. Bấm "uploading an existing file" → kéo thả TẤT CẢ các file ở trên vào → Commit changes.
+  4. Vào Settings → Pages → mục "Branch" chọn main, thư mục / (root) → Save.
+  5. Đợi 1–2 phút, địa chỉ ứng dụng sẽ là:
+        https://<tên-tài-khoản>.github.io/champhieu/
+
+Cách B – Netlify (kéo thả)
+  1. Vào app.netlify.com, đăng kí miễn phí (có thể dùng tài khoản Google).
+  2. Mục "Add new site" → "Deploy manually" → kéo thả CẢ THƯ MỤC này vào.
+  3. Netlify cho một địa chỉ dạng https://ten-ngau-nhien.netlify.app (đổi tên được
+     trong Site configuration).
+
+------------------------------------------------------------
+BƯỚC 2. CÀI LÊN ĐIỆN THOẠI
+------------------------------------------------------------
+Android (Chrome): mở địa chỉ ở trên → bấm nút "📲 Cài ứng dụng" trên đầu trang,
+  hoặc menu ⋮ → "Cài đặt ứng dụng" / "Thêm vào màn hình chính".
+iPhone (Safari – bắt buộc dùng Safari): mở địa chỉ → nút Chia sẻ ⬆ →
+  "Thêm vào MH chính" → Thêm.
+Mở app từ biểu tượng "Chấm phiếu" trên màn hình chính. Lần đầu cần mạng,
+những lần sau không cần.
+
+------------------------------------------------------------
+CẬP NHẬT PHIÊN BẢN MỚI
+------------------------------------------------------------
+Khi có bản mới: tải lại (ghi đè) các file lên GitHub/Netlify như bước 1.
+Điện thoại mở app lúc có mạng sẽ tự nhận bản mới (đóng app, mở lại).
+Dữ liệu đã chấm không bị mất khi cập nhật.
+
+------------------------------------------------------------
+LƯU Ý
+------------------------------------------------------------
+- Dữ liệu nằm trên từng máy. Gỡ app hoặc xoá dữ liệu trình duyệt là mất:
+  sau mỗi kì thi nên vào Kết quả → "Xuất kết quả máy này (.json)" (kèm ảnh)
+  và "Xuất Excel" để lưu trữ (gửi lên Drive/Zalo).
+- Nhiều máy cùng chấm: dùng "Tải file đáp án" → gửi máy khác → "Tải lên file đáp án";
+  chấm xong "Xuất kết quả" → máy chính "Gộp kết quả từ máy khác".
+- Lần đầu bấm "Chụp phiếu", điện thoại hỏi quyền dùng camera: bấm Cho phép.
