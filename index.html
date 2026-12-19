@@ -81,6 +81,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9cc0ea;border-color:v
 details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px;background:#fcfdfe}
 details summary{cursor:pointer;font-weight:600}
 .sheetprev{width:100%;max-width:440px;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
+#camView{position:fixed;inset:0;z-index:1000;background:#000;color:#fff}
+#camView video,#camView #camImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.camGuide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:210/297;height:78%;max-width:92%;border:2px dashed rgba(255,255,255,.75);border-radius:6px;pointer-events:none}
+.camTop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(#000c,#0000);font-size:14px}
+.camTop button{background:#fff2;color:#fff;border:1px solid #fff6;border-radius:18px;padding:7px 14px;font-size:15px}
+.camLast{position:absolute;left:10px;right:10px;bottom:118px;text-align:center;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000}
+.camBar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:18px;padding:18px 0 28px;background:linear-gradient(#0000,#000c)}
+.snap{width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid #ffffff80;box-shadow:0 0 0 3px #fff}
+.snap:active{transform:scale(.92)}
+.cbtn{font-size:17px;padding:13px 22px;border-radius:26px;border:0;background:#fff;color:#111;font-weight:600}
+.cbtn.ok{background:#1e8e3e;color:#fff}
 .queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
 .qi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;cursor:pointer;font-size:13px}
 .qi:hover{border-color:var(--pri)} .qi.cur{outline:2px solid var(--pri)}
@@ -235,6 +246,7 @@ details summary{cursor:pointer;font-weight:600}
       <button class="btn pri big" id="camBtn">📷 Chụp phiếu</button>
       <button class="btn big" id="galBtn">🖼 Chọn ảnh (nhiều)</button>
       <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden">
+      <label class="small"><input type="checkbox" id="camNative"> dùng camera của máy (nếu chụp liên tục bị lỗi)</label>
       <input type="file" id="galIn" accept="image/*" multiple class="hidden">
     </div>
     <div class="msg ok onlyB" style="margin-top:10px"><b>Khối 10 – 11 – quét sau khi cắt phách:</b> hội đồng cắt phách → giám khảo chấm trang 2 – 4 và tô điểm Phần IV ở trang 1 → quét trang 1. Máy đọc <b>số thứ tự, mã đề</b>, chấm trắc nghiệm, cộng điểm tự luận và ghép với học sinh theo STT trong danh sách. Giám khảo không thấy họ tên, SBD.<br>
@@ -244,8 +256,23 @@ details summary{cursor:pointer;font-weight:600}
       <li>Phiếu đọc rõ ràng được <b>tự lưu</b>; phiếu tô nhiều ô, thiếu SBD/mã đề… được đánh dấu <span class="pill warn">Cần kiểm tra</span>.</li>
       <li>Bấm vào ô tròn trên ảnh để sửa nếu máy đọc sai, rồi bấm <b>Lưu</b>.</li>
     </ul>
+    <div id="qBar" class="row hidden" style="margin-top:10px">
+      <button class="btn pri" id="qSaveAll">💾 Lưu tất cả</button>
+      <button class="btn" id="qRegradeAll" title="Đọc lại ô tô trên ảnh của mọi phiếu trong danh sách">🔁 Chấm lại tất cả</button>
+      <button class="btn" id="qClear">🧹 Xoá phiếu đã lưu khỏi danh sách</button>
+    </div>
     <div id="queue" class="queue"></div>
     <div id="review"></div>
+<div id="camView" class="hidden">
+  <video id="camVid" playsinline muted autoplay></video>
+  <img id="camImg" class="hidden" alt="">
+  <div class="camGuide" id="camGuide"></div>
+  <div class="camTop"><span id="camInfo">Đặt phiếu vào khung, thấy đủ 6 ô vuông đen rồi bấm chụp</span><button id="camClose">✕ Xong</button></div>
+  <div class="camLast" id="camLast"></div>
+  <div class="camBar" id="camBarLive"><button id="camSnap" class="snap" aria-label="Chụp"></button></div>
+  <div class="camBar hidden" id="camBarAsk"><button id="camRetake" class="cbtn">↺ Chụp lại</button><button id="camUse" class="cbtn ok">✔ Dùng ảnh</button></div>
+</div>
+
   </div>
 </section>
 
@@ -1316,7 +1343,8 @@ function drawSheet(ctx, s, L, info = {}) {
   } else {
     // Thân phiếu (trang 1) — phần được quét sau khi cắt phách
     text('PHIẾU TRẢ LỜI', 19, 22.5, 4.4, { b: true });
-    text('Kỳ thi:', 19, 28.2, 2.9, { i: true }); dots(29.5, 28.2, 82);
+    text('Kỳ thi:', 19, 27.4, 2.9, { i: true }); dots(29.5, 27.4, 82);
+    text('Môn thi:', 19, 32.4, 2.9, { i: true }); dots(31.5, 32.4, 82);
     const wb = (n, x0, y0, w = 5.2, h = 6.5) => { for (let c = 0; c < n; c++) { ctx.lineWidth = 0.25 * s; ctx.strokeRect((x0 + w * c) * s, y0 * s, w * s, h * s); } };
     text('Số phách:', 19, 40, 3.3, { b: true }); wb(4, 37, 35.2);
     text('(Hội đồng chấm ghi)', 59.5, 40, 2.4, { i: true, c: '#444' });
@@ -1349,8 +1377,9 @@ function drawSheet(ctx, s, L, info = {}) {
     const cx = G.sx, X0 = 189.5, X1 = 227.5;
     const wboxes = (n, x0, y0, w = 4.6, h = 6) => { for (let c = 0; c < n; c++) { ctx.lineWidth = 0.22 * s; ctx.strokeRect((x0 + w * c) * s, y0 * s, w * s, h * s); } };
     text('PHẦN PHÁCH', cx, 20.5, 3.5, { b: true, a: 'center' });
-    text('Kỳ thi:', X0, 25.8, 2.7, { i: true }); dots(199, 25.8, X1); dots(X0, 30.8, X1);
-    text('Họ và tên thí sinh:', X0, 36, 2.8); dots(X0, 42, X1); dots(X0, 48, X1);
+    text('Kỳ thi:', X0, 25.3, 2.7, { i: true }); dots(199, 25.3, X1); dots(X0, 29.8, X1);
+    text('Môn thi:', X0, 34.4, 2.7, { i: true }); dots(201, 34.4, X1);
+    text('Họ và tên thí sinh:', X0, 39, 2.8); dots(X0, 44, X1); dots(X0, 49, X1);
     text('Ngày sinh:', X0, 54.5, 2.8); dots(202.5, 54.5, X1);
     text('Lớp:', X0, 61, 2.8); dots(196, 61, 206); text('Phòng:', 207.5, 61, 2.8); dots(217, 61, X1);
     text('Số báo danh:', X0, 69, 2.8, { b: true }); wboxes(8, 190.6, 71);
@@ -1757,13 +1786,15 @@ function decide(L, dval) {
   return { sel, flags, thr, e };
 }
 /* Chuyển lựa chọn → bài làm */
+// Học sinh bỏ trống cột (thường là số 0 ở đầu) → coi là 0, khi đã tô ít nhất một chữ số
+const fill0 = t => /\d/.test(t) ? t.replace(/_/g, '0') : t;
 function selToAnswers(L, sel) {
   const g = k => sel[k] ?? '';
   const res = {};
   if (sel.sbd0 === null) { res.sbd = null; res.made = null; }
   else {
-    res.sbd = Array.from({ length: NSBD }, (_, c) => g('sbd' + c) || '_').join('');
-    res.made = Array.from({ length: NMADE }, (_, c) => g('made' + c) || '_').join('');
+    res.sbd = fill0(Array.from({ length: NSBD }, (_, c) => g('sbd' + c) || '_').join(''));
+    res.made = fill0(Array.from({ length: NMADE }, (_, c) => g('made' + c) || '_').join(''));
   }
   res.p1 = Array.from({ length: L.n1 }, (_, q) => g('p1_' + q));
   res.p2 = Array.from({ length: L.n2 }, (_, j) => Array.from({ length: 4 }, (_, i) => g(`p2_${j}_${i}`)));
@@ -1774,8 +1805,8 @@ function selToAnswers(L, sel) {
   });
   if (L.type === 'B') {
     res.sbd = null;
-    res.made = Array.from({ length: NMADE }, (_, c) => g('made' + c) || '_').join('');
-    res.stt = Array.from({ length: NSTT }, (_, c) => g('stt' + c) || '_').join('');
+    res.made = fill0(Array.from({ length: NMADE }, (_, c) => g('made' + c) || '_').join(''));
+    res.stt = fill0(Array.from({ length: NSTT }, (_, c) => g('stt' + c) || '_').join(''));
     res.phach = decodePhach(Array.from({ length: NBITS }, (_, k) => sel['bit' + k] === '1' ? 1 : 0));
     const u = g('tlu'), d = g('tld');
     if (u === '*' || d === '*') res.tl = '*';
@@ -2287,15 +2318,75 @@ function twoStep(boxId, btnId, label, action) {
 twoStep('delExamBox', 'delExam', 'Xoá kì thi và mọi kết quả?', async () => { const e = curExam(); if (!e) return; await Store.deleteExam(e.id); await refreshExams(); toast('Đã xoá kì thi.'); });
 twoStep('delAllBox', 'delAll', 'Xoá toàn bộ kết quả?', async () => { const e = examById($('kqExam').value); if (!e) return; for (const r of await Store.listResults(e.id)) await Store.deleteResult(r); loadResults(); toast('Đã xoá.'); });
 
-$('camBtn').addEventListener('click', () => { if (!curExam()) return toast('Chọn kì thi trước.'); $('camIn').click(); });
+/* ---- Camera chụp liên tục: chụp → hỏi dùng ảnh → tự quay lại khung chụp ---- */
+const Cam = { stream: null, blob: null, n: 0, failed: false };
+try { $('camNative').checked = localStorage.getItem('tdcp:camNative') === '1'; } catch (e) { }
+$('camNative').addEventListener('change', () => { try { localStorage.setItem('tdcp:camNative', $('camNative').checked ? '1' : '0'); } catch (e) { } });
+async function camOpen() {
+  Cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
+  const v = $('camVid'); v.srcObject = Cam.stream;
+  try { const tr = Cam.stream.getVideoTracks()[0]; const cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) { }
+  $('camView').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  await v.play().catch(() => { });
+  camLive();
+}
+function camLive() {
+  $('camImg').classList.add('hidden'); $('camVid').classList.remove('hidden'); $('camGuide').classList.remove('hidden');
+  $('camBarLive').classList.remove('hidden'); $('camBarAsk').classList.add('hidden');
+  if ($('camImg').src) { URL.revokeObjectURL($('camImg').src); $('camImg').removeAttribute('src'); }
+  Cam.blob = null;
+}
+function camClose() {
+  if (Cam.stream) Cam.stream.getTracks().forEach(t => t.stop());
+  Cam.stream = null; $('camVid').srcObject = null;
+  $('camView').classList.add('hidden'); document.body.style.overflow = '';
+}
+async function camSnap() {
+  const v = $('camVid'); if (!v.videoWidth) return;
+  let blob = null;
+  try { // ảnh độ phân giải đầy đủ nếu trình duyệt hỗ trợ
+    if (window.ImageCapture) blob = await Promise.race([new ImageCapture(Cam.stream.getVideoTracks()[0]).takePhoto(), sleep(3500).then(() => null)]);
+  } catch (e) { blob = null; }
+  if (!blob) { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); }
+  Cam.blob = blob;
+  $('camImg').src = URL.createObjectURL(blob);
+  $('camImg').classList.remove('hidden'); $('camVid').classList.add('hidden'); $('camGuide').classList.add('hidden');
+  $('camBarLive').classList.add('hidden'); $('camBarAsk').classList.remove('hidden');
+}
+function camUse() {
+  if (!Cam.blob) return;
+  Cam.n++;
+  enqueue([new File([Cam.blob], `Ảnh chụp ${Cam.n}.jpg`, { type: 'image/jpeg' })], { cont: true });
+  $('camInfo').textContent = `Đã chụp ${Cam.n} phiếu – chụp phiếu tiếp theo`;
+  camLive();
+}
+// báo kết quả phiếu vừa chấm ngay trên màn hình chụp
+function camNotify(it) {
+  if (!Cam.stream) return;
+  const who = it.ans ? (typeOf(curExam()) === 'B' ? 'STT ' + it.stt : 'SBD ' + it.sbd) : it.name;
+  const sc = it.score && it.score.total !== null && it.score.total !== undefined ? ` · ${fmt(it.score.total)} đ` : '';
+  const t = it.status === 'saved' ? `✔ ${who}${sc} – đã lưu` : it.status === 'check' ? `⚠ ${who}${sc} – cần kiểm tra` : `✖ ${it.name}: ${it.err || 'lỗi ảnh'} – chụp lại`;
+  const el = $('camLast'); el.textContent = t; el.style.color = it.status === 'saved' ? '#9ff0b0' : it.status === 'check' ? '#ffd27a' : '#ff9a9a';
+}
+$('camSnap').addEventListener('click', camSnap);
+$('camRetake').addEventListener('click', camLive);
+$('camUse').addEventListener('click', camUse);
+$('camClose').addEventListener('click', () => { camClose(); const f = Q.items.find(x => x.status === 'check' || x.status === 'err'); if (f) openReview(f.id); });
+$('camBtn').addEventListener('click', async () => {
+  if (!curExam()) return toast('Chọn kì thi trước.');
+  if ($('camNative').checked || Cam.failed || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('camIn').click();
+  try { Cam.n = 0; $('camLast').textContent = ''; $('camInfo').textContent = 'Đặt phiếu vào khung, thấy đủ 6 ô vuông đen rồi bấm chụp'; await camOpen(); }
+  catch (er) { console.warn(er); camClose(); Cam.failed = true; toast('Không mở được camera trực tiếp (chưa cho phép quyền camera?). Bấm "Chụp phiếu" lần nữa để dùng camera của máy.', 6000); }
+});
 $('galBtn').addEventListener('click', () => { if (!curExam()) return toast('Chọn kì thi trước.'); $('galIn').click(); });
 $('camIn').addEventListener('change', ev => { enqueue(ev.target.files); ev.target.value = ''; });
 $('galIn').addEventListener('change', ev => { enqueue(ev.target.files); ev.target.value = ''; });
 
-async function enqueue(files) {
+async function enqueue(files, opt) {
   const e = curExam(); if (!e || !files.length) return;
   const L = layoutOf(e);
-  const news = Array.from(files).map(f => ({ id: Math.random().toString(36).slice(2), file: f, name: f.name || 'Ảnh chụp', status: 'wait', single: files.length === 1 }));
+  const cont = !!(opt && opt.cont);
+  const news = Array.from(files).map(f => ({ id: Math.random().toString(36).slice(2), file: f, name: f.name || 'Ảnh chụp', status: 'wait', single: files.length === 1 && !cont, cam: cont }));
   Q.items.push(...news); renderQueue();
   if (Q.busy) return;
   Q.busy = true;
@@ -2314,7 +2405,8 @@ async function enqueue(files) {
       else it.status = 'check';
     } catch (er) { console.error(er); it.status = 'err'; it.err = er.message || String(er); it.file = null; }
     renderQueue();
-    if (it.single || (!Q.cur && it.status !== 'saved')) openReview(it.id);
+    if (it.cam) camNotify(it);
+    if (!Cam.stream && (it.single || (!Q.cur && it.status !== 'saved'))) openReview(it.id);
   }
   Q.busy = false;
   const nCheck = Q.items.filter(x => x.status === 'check').length;
@@ -2458,8 +2550,56 @@ function renderQueue() {
     }
     return `<div class="qi ${Q.cur === it.id ? 'cur' : ''}" data-id="${it.id}"><div class="t"><span>${esc(title).slice(0, 28)}</span><span class="pill ${c}">${t}</span></div><div class="small mute">${sub}</div></div>`;
   }).join('');
+  qBarUpdate();
 }
 $('queue').addEventListener('click', ev => { const q = ev.target.closest('.qi'); if (q) openReview(q.dataset.id); });
+function qBarUpdate() {
+  const n = Q.items.length, un = Q.items.filter(x => x.status === 'check').length, sv = Q.items.filter(x => x.status === 'saved').length;
+  $('qBar').classList.toggle('hidden', !n);
+  $('qSaveAll').textContent = `💾 Lưu tất cả${un ? ` (${un} phiếu chưa lưu)` : ''}`; $('qSaveAll').disabled = !un;
+  $('qClear').disabled = !sv;
+}
+$('qSaveAll').addEventListener('click', async () => {
+  const e = curExam(); if (!e || Q.busy) return toast(Q.busy ? 'Đang chấm, đợi xong rồi bấm lại.' : 'Chọn kì thi trước.');
+  const list = Q.items.filter(x => x.status === 'check' && x.rec);
+  const seen = new Set(Q.items.filter(x => x.status === 'saved' && x.rec).map(x => x.rec.rid));
+  let ok = 0; const skip = [];
+  Q.busy = true;
+  for (const it of list) {
+    const rid = it.rec.rid, who = typeOf(e) === 'B' ? 'STT ' + it.stt : 'SBD ' + it.sbd;
+    if (!rid || rid[0] === 'x') { skip.push(`${it.name}: thiếu ${typeOf(e) === 'B' ? 'STT' : 'SBD'}`); continue; }
+    if (!findCode(e, it.code)) { skip.push(`${who}: mã đề không hợp lệ`); continue; }
+    if (seen.has(rid) && it.fromRid !== rid) { skip.push(`${who}: trùng với phiếu khác trong danh sách`); continue; }
+    await saveItem(it, e, false); if (it.status === 'saved') { ok++; seen.add(rid); }
+  }
+  Q.busy = false; renderQueue();
+  const cur = Q.items.find(x => x.id === Q.cur); if (cur && cur.ans) drawReview(cur);
+  toast(`Đã lưu ${ok} phiếu.${skip.length ? ` Chưa lưu ${skip.length} phiếu – ${skip.slice(0, 2).join('; ')}${skip.length > 2 ? '…' : ''} (mở phiếu để sửa).` : ''}`, skip.length ? 7000 : 3500);
+});
+$('qRegradeAll').addEventListener('click', async () => {
+  const e = curExam(); if (!e || Q.busy) return;
+  const list = Q.items.filter(x => x.img && x.L);
+  if (!list.length) return toast('Không có phiếu nào có ảnh để chấm lại.');
+  Q.busy = true; let same = 0, saved = 0, chk = 0;
+  for (const it of list) {
+    const was = it.status; it.status = 'run'; renderQueue(); await sleep(10);
+    try {
+      const n = await rereadImage(it); evalItem(it, e);
+      if (was === 'saved' && n === 0) { it.status = 'saved'; same++; }
+      else if (it.problems.length) { it.status = 'check'; chk++; }
+      else { await saveItem(it, e, true); it.status === 'saved' ? saved++ : chk++; }
+    } catch (er) { it.status = 'err'; it.err = er.message || String(er); chk++; }
+    renderQueue();
+  }
+  Q.busy = false;
+  const cur = Q.items.find(x => x.id === Q.cur); if (cur && cur.ans) drawReview(cur);
+  toast(`Chấm lại ${list.length} phiếu: ${same} giữ nguyên, ${saved} đã cập nhật${chk ? `, ${chk} cần kiểm tra` : ''}.`, 5000);
+});
+$('qClear').addEventListener('click', () => {
+  Q.items = Q.items.filter(x => x.status !== 'saved');
+  if (!Q.items.some(x => x.id === Q.cur)) { Q.cur = null; $('review').innerHTML = ''; }
+  renderQueue();
+});
 
 function openReview(id) {
   const it = Q.items.find(x => x.id === id); if (!it) return;
