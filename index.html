@@ -83,10 +83,12 @@ details summary{cursor:pointer;font-weight:600}
 .sheetprev{width:100%;max-width:440px;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
 #camView{position:fixed;inset:0;z-index:1000;background:#000;color:#fff}
 #camView video,#camView #camImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.camGuide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:210/297;height:78%;max-width:92%;border:2px dashed rgba(255,255,255,.75);border-radius:6px;pointer-events:none}
+#camOv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.camHint{position:absolute;left:10px;right:10px;bottom:150px;text-align:center;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000;color:#fff}.camHint.ok{color:#7dfba3}.camHint.warn{color:#ffd27a}
+.camAuto{font-size:14px;color:#fff;display:flex;align-items:center;gap:5px;min-width:80px}
 .camTop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(#000c,#0000);font-size:14px}
 .camTop button{background:#fff2;color:#fff;border:1px solid #fff6;border-radius:18px;padding:7px 14px;font-size:15px}
-.camLast{position:absolute;left:10px;right:10px;bottom:118px;text-align:center;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000}
+.camLast{position:absolute;left:10px;right:10px;bottom:122px;text-align:center;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000}
 .camBar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:18px;padding:18px 0 28px;background:linear-gradient(#0000,#000c)}
 .snap{width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid #ffffff80;box-shadow:0 0 0 3px #fff}
 .snap:active{transform:scale(.92)}
@@ -297,16 +299,18 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math;font-si
       <button class="btn pri" id="qSaveAll">💾 Lưu tất cả</button>
       <button class="btn" id="qRegradeAll" title="Đọc lại ô tô trên ảnh của mọi phiếu trong danh sách">🔁 Chấm lại tất cả</button>
       <button class="btn" id="qClear">🧹 Xoá phiếu đã lưu khỏi danh sách</button>
+      <button class="btn danger hidden" id="qDelErr">🗑 Xoá ảnh lỗi</button>
     </div>
     <div id="queue" class="queue"></div>
     <div id="review"></div>
 <div id="camView" class="hidden">
   <video id="camVid" playsinline muted autoplay></video>
   <img id="camImg" class="hidden" alt="">
-  <div class="camGuide" id="camGuide"></div>
+  <canvas id="camOv"></canvas>
+  <div class="camHint" id="camHint"></div>
   <div class="camTop"><span id="camInfo">Đặt phiếu vào khung, thấy đủ 6 ô vuông đen rồi bấm chụp</span><button id="camClose">✕ Xong</button></div>
   <div class="camLast" id="camLast"></div>
-  <div class="camBar" id="camBarLive"><button id="camSnap" class="snap" aria-label="Chụp"></button></div>
+  <div class="camBar" id="camBarLive"><label class="camAuto"><input type="checkbox" id="camAuto" checked> Tự chụp</label><button id="camSnap" class="snap" aria-label="Chụp"></button><span class="camAuto" style="visibility:hidden">Tự chụp</span></div>
   <div class="camBar hidden" id="camBarAsk"><button id="camRetake" class="cbtn">↺ Chụp lại</button><button id="camUse" class="cbtn ok">✔ Dùng ảnh</button></div>
 </div>
 
@@ -2495,40 +2499,98 @@ function twoStep(boxId, btnId, label, action) {
 twoStep('delExamBox', 'delExam', 'Xoá kì thi và mọi kết quả?', async () => { const e = curExam(); if (!e) return; await Store.deleteExam(e.id); await refreshExams(); toast('Đã xoá kì thi.'); });
 twoStep('delAllBox', 'delAll', 'Xoá toàn bộ kết quả?', async () => { const e = examById($('kqExam').value); if (!e) return; for (const r of await Store.listResults(e.id)) await Store.deleteResult(r); loadResults(); toast('Đã xoá.'); });
 
-/* ---- Camera chụp liên tục: chụp → hỏi dùng ảnh → tự quay lại khung chụp ---- */
-const Cam = { stream: null, blob: null, n: 0, failed: false };
+/* ---- Camera chụp liên tục: dò ô định vị trực tiếp, chụp (tự chụp khi đủ ô), hỏi dùng ảnh, quay lại khung chụp ---- */
+const Cam = { stream: null, blob: null, n: 0, failed: false, timer: 0, busy: false, hits: 0, last: null, mode: 'live', found: null };
 try { $('camNative').checked = localStorage.getItem('tdcp:camNative') === '1'; } catch (e) { }
+try { $('camAuto').checked = localStorage.getItem('tdcp:camAuto') !== '0'; } catch (e) { }
 $('camNative').addEventListener('change', () => { try { localStorage.setItem('tdcp:camNative', $('camNative').checked ? '1' : '0'); } catch (e) { } });
+$('camAuto').addEventListener('change', () => { try { localStorage.setItem('tdcp:camAuto', $('camAuto').checked ? '1' : '0'); } catch (e) { } Cam.hits = 0; });
 async function camOpen() {
-  Cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
+  Cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } } });
   const v = $('camVid'); v.srcObject = Cam.stream;
   try { const tr = Cam.stream.getVideoTracks()[0]; const cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) { }
   $('camView').classList.remove('hidden'); document.body.style.overflow = 'hidden';
   await v.play().catch(() => { });
   camLive();
+  clearInterval(Cam.timer); Cam.timer = setInterval(camDetect, 400);
+}
+// vùng ảnh thật sự hiển thị (video dùng object-fit: contain)
+function camRect() {
+  const v = $('camVid'), W = v.clientWidth, H = v.clientHeight, vw = v.videoWidth || 3, vh = v.videoHeight || 4;
+  const s = Math.min(W / vw, H / vh);
+  return { x: (W - vw * s) / 2, y: (H - vh * s) / 2, w: vw * s, h: vh * s, s, W, H };
+}
+// khung hướng dẫn A4 luôn nằm trong vùng ảnh thật, vẽ lại mỗi lần dò
+function camPaint() {
+  const c = $('camOv'), dpr = window.devicePixelRatio || 1, r = camRect();
+  if (c.width !== Math.round(r.W * dpr) || c.height !== Math.round(r.H * dpr)) { c.width = Math.round(r.W * dpr); c.height = Math.round(r.H * dpr); }
+  const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, r.W, r.H);
+  if (Cam.mode !== 'live' || !$('camVid').videoWidth) return;
+  const L = layoutOf(curExam()), asp = L.W / SH.H;
+  let gh = r.h * 0.9, gw = gh * asp; if (gw > r.w * 0.94) { gw = r.w * 0.94; gh = gw / asp; }
+  const gx = r.x + (r.w - gw) / 2, gy = r.y + (r.h - gh) / 2;
+  const ok = !!Cam.found;
+  x.lineWidth = 2; x.setLineDash([10, 7]); x.strokeStyle = ok ? 'rgba(60,220,110,.55)' : 'rgba(255,255,255,.8)'; x.strokeRect(gx, gy, gw, gh); x.setLineDash([]);
+  // 4 góc khung: chỗ đặt ô vuông đen
+  x.strokeStyle = ok ? '#3cdc6e' : '#ffd24d'; x.lineWidth = 4; const k = Math.min(gw, gh) * 0.08;
+  for (const [cx, cy, dx, dy] of [[gx, gy, 1, 1], [gx + gw, gy, -1, 1], [gx, gy + gh, 1, -1], [gx + gw, gy + gh, -1, -1]]) { x.beginPath(); x.moveTo(cx + dx * k, cy); x.lineTo(cx, cy); x.lineTo(cx, cy + dy * k); x.stroke(); }
+  if (ok) { // tứ giác phiếu máy nhận ra
+    x.strokeStyle = '#3cdc6e'; x.lineWidth = 3; x.beginPath();
+    Cam.found.forEach((p, i) => { const X = r.x + p[0] * r.s, Y = r.y + p[1] * r.s; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); x.stroke();
+    x.fillStyle = '#3cdc6e'; Cam.found.forEach(p => { x.beginPath(); x.arc(r.x + p[0] * r.s, r.y + p[1] * r.s, 6, 0, 7); x.fill(); });
+  }
+}
+// dò ô định vị trên khung hình nhỏ của video
+function camFind(src, sw, sh, maxDim) {
+  const k = Math.min(1, maxDim / Math.max(sw, sh)), w = Math.round(sw * k), h = Math.round(sh * k);
+  const c = Cam.cv || (Cam.cv = document.createElement('canvas')); c.width = w; c.height = h;
+  c.getContext('2d', { willReadFrequently: true }).drawImage(src, 0, 0, w, h);
+  try { const loc = locateSheet(canvasGray(c), layoutOf(curExam())); return loc.corners.map(p => [p[0] / k, p[1] / k]); } catch (e) { return null; }
+}
+function camDetect() {
+  const v = $('camVid');
+  if (!Cam.stream || Cam.mode !== 'live' || Cam.busy || !v.videoWidth) { camPaint(); return; }
+  Cam.busy = true;
+  try {
+    const f = camFind(v, v.videoWidth, v.videoHeight, 760);
+    // ổn định: các góc dịch chuyển ít giữa hai lần dò
+    const moved = f && Cam.last ? Math.max(...f.map((p, i) => Math.hypot(p[0] - Cam.last[i][0], p[1] - Cam.last[i][1]))) / Math.max(v.videoWidth, v.videoHeight) : 1;
+    Cam.found = f; Cam.last = f;
+    Cam.hits = f && moved < 0.012 ? Cam.hits + 1 : f ? 1 : 0;
+    const hint = $('camHint');
+    if (!f) { hint.textContent = 'Chưa thấy đủ ô vuông đen định vị – đưa cả tờ phiếu vào khung, đủ sáng'; hint.className = 'camHint warn'; }
+    else if ($('camAuto').checked) { hint.textContent = Cam.hits >= 2 ? '✔ Giữ yên – đang chụp…' : '✔ Đã thấy đủ ô định vị – giữ yên máy'; hint.className = 'camHint ok'; }
+    else { hint.textContent = '✔ Đã thấy đủ ô định vị – bấm chụp'; hint.className = 'camHint ok'; }
+    camPaint();
+    if (f && $('camAuto').checked && Cam.hits >= 3) { Cam.hits = 0; camSnap(); }
+  } finally { Cam.busy = false; }
 }
 function camLive() {
-  $('camImg').classList.add('hidden'); $('camVid').classList.remove('hidden'); $('camGuide').classList.remove('hidden');
+  Cam.mode = 'live'; Cam.hits = 0; Cam.found = null; Cam.last = null;
+  $('camImg').classList.add('hidden'); $('camVid').classList.remove('hidden');
   $('camBarLive').classList.remove('hidden'); $('camBarAsk').classList.add('hidden');
   if ($('camImg').src) { URL.revokeObjectURL($('camImg').src); $('camImg').removeAttribute('src'); }
-  Cam.blob = null;
+  $('camHint').textContent = 'Đưa phiếu vào khung, 4 góc phiếu trùng 4 góc vàng'; $('camHint').className = 'camHint';
+  Cam.blob = null; camPaint();
 }
 function camClose() {
+  clearInterval(Cam.timer);
   if (Cam.stream) Cam.stream.getTracks().forEach(t => t.stop());
   Cam.stream = null; $('camVid').srcObject = null;
   $('camView').classList.add('hidden'); document.body.style.overflow = '';
 }
 async function camSnap() {
-  const v = $('camVid'); if (!v.videoWidth) return;
-  let blob = null;
-  try { // ảnh độ phân giải đầy đủ nếu trình duyệt hỗ trợ
-    if (window.ImageCapture) blob = await Promise.race([new ImageCapture(Cam.stream.getVideoTracks()[0]).takePhoto(), sleep(3500).then(() => null)]);
-  } catch (e) { blob = null; }
-  if (!blob) { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); }
-  Cam.blob = blob;
-  $('camImg').src = URL.createObjectURL(blob);
-  $('camImg').classList.remove('hidden'); $('camVid').classList.add('hidden'); $('camGuide').classList.add('hidden');
+  const v = $('camVid'); if (!v.videoWidth || Cam.mode !== 'live') return;
+  Cam.mode = 'ask';
+  // chụp đúng khung hình đang thấy (không đổi khung như chế độ chụp ảnh của máy)
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+  const ok = !!camFind(c, c.width, c.height, 1100);
+  Cam.blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.93));
+  $('camImg').src = URL.createObjectURL(Cam.blob);
+  $('camImg').classList.remove('hidden'); $('camVid').classList.add('hidden'); camPaint();
   $('camBarLive').classList.add('hidden'); $('camBarAsk').classList.remove('hidden');
+  $('camHint').textContent = ok ? 'Ảnh rõ, đủ ô định vị – bấm “Dùng ảnh”' : '⚠ Ảnh này chưa thấy đủ ô định vị – nên chụp lại';
+  $('camHint').className = 'camHint ' + (ok ? 'ok' : 'warn');
 }
 function camUse() {
   if (!Cam.blob) return;
@@ -2542,17 +2604,19 @@ function camNotify(it) {
   if (!Cam.stream) return;
   const who = it.ans ? (typeOf(curExam()) === 'B' ? 'STT ' + it.stt : 'SBD ' + it.sbd) : it.name;
   const sc = it.score && it.score.total !== null && it.score.total !== undefined ? ` · ${fmt(it.score.total)} đ` : '';
-  const t = it.status === 'saved' ? `✔ ${who}${sc} – đã lưu` : it.status === 'check' ? `⚠ ${who}${sc} – cần kiểm tra` : `✖ ${it.name}: ${it.err || 'lỗi ảnh'} – chụp lại`;
+  const t = it.status === 'saved' ? `✔ ${who}${sc} – đã lưu` : it.status === 'check' ? `⚠ ${who}${sc} – cần kiểm tra` : `✖ ${it.name}: không đọc được – chụp lại phiếu đó`;
   const el = $('camLast'); el.textContent = t; el.style.color = it.status === 'saved' ? '#9ff0b0' : it.status === 'check' ? '#ffd27a' : '#ff9a9a';
 }
-$('camSnap').addEventListener('click', camSnap);
+window.addEventListener('resize', () => { if (Cam.stream) camPaint(); });
+$('camVid').addEventListener('loadedmetadata', () => camPaint());
+$('camSnap').addEventListener('click', () => { Cam.hits = 0; camSnap(); });
 $('camRetake').addEventListener('click', camLive);
 $('camUse').addEventListener('click', camUse);
 $('camClose').addEventListener('click', () => { camClose(); const f = Q.items.find(x => x.status === 'check' || x.status === 'err'); if (f) openReview(f.id); });
 $('camBtn').addEventListener('click', async () => {
   if (!curExam()) return toast('Chọn kì thi trước.');
   if ($('camNative').checked || Cam.failed || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return $('camIn').click();
-  try { Cam.n = 0; $('camLast').textContent = ''; $('camInfo').textContent = 'Đặt phiếu vào khung, thấy đủ 6 ô vuông đen rồi bấm chụp'; await camOpen(); }
+  try { Cam.n = 0; $('camLast').textContent = ''; $('camInfo').textContent = 'Chụp phiếu'; await camOpen(); }
   catch (er) { console.warn(er); camClose(); Cam.failed = true; toast('Không mở được camera trực tiếp (chưa cho phép quyền camera?). Bấm "Chụp phiếu" lần nữa để dùng camera của máy.', 6000); }
 });
 $('galBtn').addEventListener('click', () => { if (!curExam()) return toast('Chọn kì thi trước.'); $('galIn').click(); });
@@ -2735,6 +2799,8 @@ function qBarUpdate() {
   $('qBar').classList.toggle('hidden', !n);
   $('qSaveAll').textContent = `💾 Lưu tất cả${un ? ` (${un} phiếu chưa lưu)` : ''}`; $('qSaveAll').disabled = !un;
   $('qClear').disabled = !sv;
+  const er = Q.items.filter(x => x.status === 'err').length;
+  $('qDelErr').classList.toggle('hidden', !er); $('qDelErr').textContent = `🗑 Xoá ${er} ảnh lỗi`;
 }
 $('qSaveAll').addEventListener('click', async () => {
   const e = curExam(); if (!e || Q.busy) return toast(Q.busy ? 'Đang chấm, đợi xong rồi bấm lại.' : 'Chọn kì thi trước.');
@@ -2772,6 +2838,12 @@ $('qRegradeAll').addEventListener('click', async () => {
   const cur = Q.items.find(x => x.id === Q.cur); if (cur && cur.ans) drawReview(cur);
   toast(`Chấm lại ${list.length} phiếu: ${same} giữ nguyên, ${saved} đã cập nhật${chk ? `, ${chk} cần kiểm tra` : ''}.`, 5000);
 });
+$('qDelErr').addEventListener('click', () => {
+  Q.items.filter(x => x.status === 'err').forEach(x => { if (x._url) URL.revokeObjectURL(x._url); });
+  Q.items = Q.items.filter(x => x.status !== 'err');
+  if (!Q.items.some(x => x.id === Q.cur)) { Q.cur = null; $('review').innerHTML = ''; }
+  renderQueue();
+});
 $('qClear').addEventListener('click', () => {
   Q.items = Q.items.filter(x => x.status !== 'saved');
   if (!Q.items.some(x => x.id === Q.cur)) { Q.cur = null; $('review').innerHTML = ''; }
@@ -2782,7 +2854,17 @@ function openReview(id) {
   const it = Q.items.find(x => x.id === id); if (!it) return;
   Q.cur = id; renderQueue();
   const e = curExam();
-  if (it.status === 'err') { $('review').innerHTML = `<div class="msg bad"><b>Không đọc được ảnh.</b> ${esc(it.err)}<br>Mẹo: chụp thẳng, đủ sáng, để lộ đủ 6 ô vuông đen, không để ngón tay che góc phiếu.</div>`; return; }
+  if (it.status === 'err') {
+    if (it.file && !it._url) it._url = URL.createObjectURL(it.file);
+    $('review').innerHTML = `<div class="msg bad"><b>Không đọc được ảnh “${esc(it.name)}”.</b> ${esc(it.err)}<br>Mẹo: chụp thẳng, đủ sáng, để lộ đủ 6 ô vuông đen, không để ngón tay che góc phiếu.</div>
+      <div class="row" style="margin:8px 0"><button class="btn" id="erRetry">🔁 Thử đọc lại</button><button class="btn pri" id="erCam">📷 Chụp lại phiếu này</button><button class="btn danger" id="erDel">🗑 Xoá ảnh này</button></div>
+      ${it._url ? `<img src="${it._url}" alt="" style="max-width:100%;max-height:70vh;border:1px solid var(--line);border-radius:8px">` : ''}`;
+    const drop = () => { if (it._url) URL.revokeObjectURL(it._url); Q.items = Q.items.filter(x => x.id !== it.id); Q.cur = null; $('review').innerHTML = ''; renderQueue(); };
+    $('erDel').onclick = drop;
+    $('erRetry').onclick = () => { const f = it.file; drop(); if (f) enqueue([f]); };
+    $('erCam').onclick = () => { drop(); $('camBtn').click(); };
+    return;
+  }
   if (!it.ans) return;
   $('review').innerHTML = `<div class="review">
     <div><div class="canwrap"><canvas id="rvCan"></canvas></div><div class="small mute" style="margin-top:4px">Ô xanh dương: máy đọc là đã tô · vòng xanh lá: đáp án đúng · vòng đỏ: tô sai · khung cam: cần xem lại. Chạm vào ô tròn để sửa.</div></div>
