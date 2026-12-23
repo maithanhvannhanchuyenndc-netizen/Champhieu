@@ -122,6 +122,47 @@ details summary{cursor:pointer;font-weight:600}
 .hidden{display:none!important}
 .steps{margin:0;padding-left:20px} .steps li{margin:3px 0}
 .confirm{display:inline-flex;gap:6px;align-items:center}
+
+/* ---- Luyện online ---- */
+body.student header .modes, body.student nav, body.student #storeBadge, body.student .hdrnote{display:none!important}
+body.student header{padding-bottom:12px}
+.olq{font-size:16px;line-height:1.5}
+.olq img,.oq img{max-width:100%;height:auto}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math;font-size:1.05em}
+.oq{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.ostem p{margin:4px 0}.ostem p:first-of-type{display:inline}
+.ointro{background:#f4f7fb;border-left:3px solid #8fb3de;padding:6px 10px;margin-bottom:8px;border-radius:4px}
+.ointro p{margin:3px 0}
+.otab{display:inline-block;width:1.2em}
+.otw{overflow-x:auto}.otbl{border-collapse:collapse;margin:6px 0}.otbl td{border:1px solid #9aa7b6;padding:3px 7px;vertical-align:top}.otbl p{margin:0}
+.omiss{color:#b3261e;font-size:13px;font-style:italic}
+.oopts{display:grid;gap:7px;margin-top:8px}
+.oopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:inherit}
+.oopt .olab{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #8a97a8;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.oopt .otxt{padding-top:2px}
+.oopt.on{border-color:var(--pri);background:var(--pri2)}.oopt.on .olab{background:var(--pri);color:#fff;border-color:var(--pri)}
+.okey{border-color:#1e8e3e!important;background:#e6f4ea!important}.okey .olab{background:#1e8e3e!important;color:#fff!important;border-color:#1e8e3e!important}
+.owrong{border-color:#c5221f!important;background:#fce8e6!important}.owrong .olab{background:#c5221f!important;color:#fff!important;border-color:#c5221f!important}
+.oitems{margin-top:6px}.oitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+.odsw{display:flex;gap:6px;flex:none}
+.ods{font:inherit;font-weight:600;padding:7px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:inherit}
+.ods.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.osa{margin-top:8px}.oin{width:110px;font-size:20px;text-align:center;padding:6px;letter-spacing:2px}
+.okeytxt{margin-left:8px}
+.stbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#stTime{font-size:20px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}#stTime.late{color:#c5221f}
+.stnav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.stnav button{width:36px;height:34px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;cursor:pointer}
+.stnav button.done{background:var(--pri2);border-color:var(--pri);font-weight:700}
+.olscore{font-size:46px;font-weight:800;color:var(--pri);margin:6px 0}.olscore span{font-size:18px;font-weight:600}
+.olmeta{font-size:16px;margin:6px 0 10px}
+.olt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.olt.hl{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri2)}
+.olsw{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin-right:10px}
+.ollink{flex:1;min-width:200px;font-size:12.5px}
+.okt{color:#1e8e3e}.bad{color:#c5221f}
+.sctbl input{width:100%;min-width:70px;text-align:center;padding:5px 6px}
+.sctbl td{vertical-align:middle}.sctbl tr.off td{color:#9aa5b1}.sctbl tr.off input{background:#f3f5f8}
+.sctot{font-size:17px}.scwarn{color:#b3261e}.scok{color:#1e8e3e}
 </style>
 </head>
 <body class="mA">
@@ -135,6 +176,7 @@ details summary{cursor:pointer;font-weight:600}
     <button data-t="phieu"><span class="num">2</span>Phiếu trả lời</button>
     <button data-t="cham"><span class="num">3</span>Chấm bài</button>
     <button data-t="ketqua"><span class="num">4</span>Kết quả</button>
+    <button data-t="online"><span class="num">5</span>Luyện online</button>
   </nav>
 </header>
 <main>
@@ -171,12 +213,7 @@ details summary{cursor:pointer;font-weight:600}
       </div>
     </div>
     <h3>Thang điểm</h3>
-    <div class="grid2">
-      <label class="f">Phần I – mỗi câu đúng<input type="text" id="sc1" value="0,25" inputmode="decimal"></label>
-      <label class="f">Phần II – đúng 1 / 2 / 3 / 4 ý<input type="text" id="sc2" value="0,1 / 0,25 / 0,5 / 1"></label>
-      <label class="f">Phần III – mỗi câu đúng<input type="text" id="sc3" value="0,25" inputmode="decimal"></label>
-      <label class="f onlyB">Phần IV (tự luận) – điểm tối đa<input type="text" id="sc4" value="3" inputmode="decimal"></label>
-    </div>
+    <div id="scBox"></div>
     <div class="row" style="margin-top:14px"><button class="btn pri big" id="btnGen">🔀 Trộn đề</button><span id="genStatus" class="small mute"></span></div>
   </div>
   <div class="card hidden" id="outCard">
@@ -289,6 +326,78 @@ details summary{cursor:pointer;font-weight:600}
     <p class="small mute">Lưu lên Google Drive: tải file Excel, đề và đáp án về máy rồi tải lên thư mục Drive của bạn (hoặc mở bằng ứng dụng Drive trên điện thoại → “Tải lên”).</p>
     <div class="row"><span class="confirm" id="delAllBox"><button class="btn sm danger" id="delAll">Xoá toàn bộ kết quả kì thi này</button></span></div>
   </div>
+</section>
+
+<!-- ================= TAB 5: LUYỆN ONLINE (giáo viên) ================= -->
+<section class="tab" id="t-online">
+  <div class="card">
+    <h2>1. Kết nối Google Sheet <span class="small mute">(làm 1 lần)</span></h2>
+    <p class="small mute" style="margin-top:0">Học sinh làm bài trên điện thoại qua link; bài làm và điểm tự về Google Sheet của thầy/cô. Miễn phí, chỉ cần tài khoản Google.</p>
+    <details><summary><b>Hướng dẫn cài đặt (khoảng 10 phút)</b></summary>
+      <ol class="steps small">
+        <li>Mở <b>sheets.google.com</b> trên máy tính → tạo <b>Bảng tính trống</b>, đặt tên, ví dụ “Luyện tập online”.</li>
+        <li>Menu <b>Tiện ích mở rộng → Apps Script</b>. Xoá hết mã có sẵn, bấm nút dưới đây để sao chép mã rồi <b>dán vào</b>, bấm 💾 <b>Lưu</b>.
+          <div class="row" style="margin:6px 0"><button class="btn sm pri" id="olCopyCode">📋 Sao chép mã máy chủ</button><button class="btn sm" id="olDlCode">⬇ Tải mã về (.txt)</button></div></li>
+        <li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b> → bánh răng ⚙ chọn <b>Ứng dụng web</b>. Mục <i>Thực thi dưới dạng</i>: <b>Tôi</b>; <i>Ai có quyền truy cập</i>: <b>Bất kỳ ai</b> → <b>Triển khai</b>.</li>
+        <li>Google hỏi cấp quyền: <b>Cấp quyền truy cập</b> → chọn tài khoản → nếu thấy “Google chưa xác minh ứng dụng này” bấm <b>Nâng cao → Đi tới … (không an toàn)</b> → <b>Cho phép</b>. (Đây là mã của chính thầy/cô, chỉ ghi vào Sheet và Drive của thầy/cô.)</li>
+        <li>Sao chép <b>URL ứng dụng web</b> (dạng https://script.google.com/macros/s/…/exec), dán vào ô dưới đây → <b>Kết nối</b>.</li>
+      </ol>
+      <p class="small">Mã quản lí (giữ kín, không gửi học sinh – dùng khi quản lí từ máy khác): <input id="olKey" style="width:170px;font-family:monospace"></p>
+      <p class="small mute">Nếu đổi mã quản lí thì phải sao chép mã máy chủ và triển khai lại (Triển khai → Quản lí triển khai → Chỉnh sửa → Phiên bản mới).</p>
+    </details>
+    <div class="row" style="margin-top:8px"><input id="olUrl" placeholder="URL ứng dụng web Apps Script" style="flex:1;min-width:220px"><button class="btn pri" id="olConnect">Kết nối</button></div>
+    <div id="olStatus" class="small" style="margin-top:6px"></div>
+    <div class="row" style="margin-top:8px"><label class="small" style="flex:1">Địa chỉ app cho học sinh (link github.io của app): <input id="olBase" placeholder="https://ten-tai-khoan.github.io/champhieu/" style="width:100%"></label></div>
+  </div>
+  <div class="card">
+    <h2>2. Tạo bài luyện</h2>
+    <div class="drop" id="olDrop"><div style="font-size:28px">📄</div><b>Thả file đề Word (.docx)</b> hoặc bấm để chọn<div class="small mute" style="margin-top:6px">Dùng đề đúng định dạng phần mềm trộn đề (có bảng đáp án). Mỗi bài luyện lấy một phần của đề.</div></div>
+    <input type="file" id="olDocx" accept=".docx" class="hidden">
+    <div id="olBankInfo" style="margin-top:8px"></div>
+    <div id="olCfg" class="hidden">
+      <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px">
+        <label>Phần luyện tập<br><select id="olPart" style="width:100%"></select></label>
+        <label>Tên bài luyện<br><input id="olTitle" style="width:100%"></label>
+        <label>Số câu mỗi học sinh <span class="small mute" id="olPoolNote"></span><br><input type="number" id="olN" min="1" style="width:100px"></label>
+        <label>Thời gian (phút)<br><input type="number" id="olMin" min="1" max="180" style="width:100px"></label>
+      </div>
+      <div class="row" style="margin-top:10px;flex-wrap:wrap">
+        <label class="olsw"><input type="checkbox" id="olShufQ" checked> Trộn thứ tự câu (mỗi em một đề)</label>
+        <span id="olShufOptRow"><label class="olsw"><input type="checkbox" id="olShufOpt" checked> Trộn phương án A–D</label></span>
+        <label class="olsw"><input type="checkbox" id="olOpen" checked> Mở cho làm ngay</label>
+        <label class="olsw"><input type="checkbox" id="olShowScore"> Cho xem điểm sau khi nộp</label>
+        <label class="olsw"><input type="checkbox" id="olShowKey"> Cho xem đáp án sau khi nộp</label>
+        <label class="olsw"><input type="checkbox" id="olRetry" checked> Được làm lại nhiều lượt</label>
+      </div>
+      <p class="small mute">Số câu ít hơn số câu trong đề thì mỗi học sinh được chọn ngẫu nhiên câu khác nhau. Quyền xem điểm, đáp án đổi được bất cứ lúc nào ở mục 3.</p>
+      <div class="row"><button class="btn" id="olPrevBtn">👁 Xem trước câu hỏi</button><button class="btn pri" id="olCreate">🚀 Tạo bài luyện</button></div>
+      <div id="olPreview" class="hidden" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>3. Các bài luyện</h2>
+    <div class="row"><button class="btn" id="olRefresh">↻ Tải lại</button></div>
+    <div id="olList" style="margin-top:8px"><div class="small mute">Kết nối Google Sheet ở bước 1 để xem danh sách.</div></div>
+  </div>
+</section>
+<!-- ================= HỌC SINH LÀM BÀI ================= -->
+<section class="tab" id="t-student">
+  <div class="card" id="stHead"><h2 id="stTitle">Luyện tập online</h2><div id="stInfo"></div>
+    <div id="stStart" class="hidden">
+      <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+        <label>Họ và tên<br><input id="stName" autocomplete="name" style="width:100%;font-size:17px"></label>
+        <label>Lớp<br><input id="stCls" style="width:100%;font-size:17px"></label>
+      </div>
+      <button class="btn pri big" id="stStartBtn" style="margin-top:12px">Bắt đầu làm bài</button>
+      <p class="small mute">Bấm bắt đầu là tính giờ. Bài làm tự lưu trên máy; lỡ tắt trang thì mở lại link để làm tiếp. Hết giờ máy tự nộp.</p>
+    </div>
+  </div>
+  <div id="stQuiz" class="hidden">
+    <div class="stbar"><span id="stTime">⏱ --:--</span><span id="stProg" class="small"></span><button class="btn pri" id="stSubmit">📨 Nộp bài</button></div>
+    <div class="card olq"><div class="stnav" id="stNav"></div><div id="stQs"></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri big" id="stSubmit2">📨 Nộp bài</button></div></div>
+  </div>
+  <div id="stResult" class="hidden"></div>
 </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -1026,7 +1135,7 @@ function answerDocx(exam) {
     b += wTable(rows, { width: W, firstW: 1000, sz: exam.n1 > 24 ? 18 : 22 });
   }
   if (exam.n2) {
-    b += wPara('PHẦN II. Trắc nghiệm đúng sai (đúng 1 ý: 0,1 đ; 2 ý: 0,25 đ; 3 ý: 0,5 đ; 4 ý: 1 đ)', { b: true, before: 240, after: 80, keep: true });
+    const t2 = exam.scoring.p2; b += wPara(`PHẦN II. Trắc nghiệm đúng sai (đúng 1 ý: ${fmtNum(t2[1])} đ; 2 ý: ${fmtNum(t2[2])} đ; 3 ý: ${fmtNum(t2[3])} đ; 4 ý: ${fmtNum(t2[4])} đ)`, { b: true, before: 240, after: 80, keep: true });
     const rows = [['Mã đề', ...Array.from({ length: exam.n2 }, (_, i) => `Câu ${i + 1}`)]];
     for (const c of codes) rows.push([c.code, ...c.key.p2.map(k => Array.from(k).map((v, i) => ITEM_LET[i] + ')' + v).join(' '))]);
     b += wTable(rows, { width: Math.min(W, 1000 + exam.n2 * 2600), firstW: 1000, sz: 22 });
@@ -1044,7 +1153,7 @@ function answerDocx(exam) {
   b += wTable(rows, { width: W, firstW: 1000, sz: 16 });
   return docxShell(b, true);
 }
-function fmtNum(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+function fmtNum(x) { return String(Math.round(x * 10000) / 10000).replace('.', ','); }
 
 /* ---- Ghi file Excel (.xlsx) ---- */
 function colName(i) { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
@@ -1972,7 +2081,7 @@ function computeScore(exam, rec) {
 
 /* ---------------- Trạng thái, chế độ ---------------- */
 const S = { mode: 'A', model: null, variants: null, exam: null, exams: [], blobs: {} };
-const MODES = ['tron', 'phieu', 'cham', 'ketqua'];
+const MODES = ['tron', 'phieu', 'cham', 'ketqua', 'online'];
 function setMode(m, silent) {
   S.mode = m === 'B' ? 'B' : 'A';
   document.body.classList.toggle('mA', S.mode === 'A'); document.body.classList.toggle('mB', S.mode === 'B');
@@ -1990,6 +2099,7 @@ function setTab(t) {
   if (t === 'phieu') drawPreview();
   if (t === 'ketqua') refreshExams().then(loadResults);
   if (t === 'cham' && !Q.busy) refreshExams();
+  if (t === 'online' && typeof olRefresh === 'function' && OL.url && !OL.tests.length) olRefresh();
 }
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
 window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (MODES.includes(t)) setTab(t); });
@@ -2033,7 +2143,7 @@ async function openDocx(file) {
     const t1 = hl.find(t => /(ĐỀ|KIỂM TRA|KÌ THI|KỲ THI)/.test(t)) || file.name.replace(/\.docx$/i, '');
     const t2 = hl.find(t => /MÔN/i.test(t));
     $('examName').value = (t1 + (t2 ? ' – ' + t2.replace(/^MÔN\s*:?\s*/i, '') : '')).replace(/\s+/g, ' ').trim();
-    renderParse();
+    renderParse(); scoreInit(m);
     $('cfgCard').classList.remove('hidden');
   } catch (e) {
     console.error(e);
@@ -2079,19 +2189,77 @@ function renderParse() {
     if (el.dataset.k === 'p3') { m.q3[i].key = normP3(el.value); el.value = m.q3[i].key; }
   }));
 }
-function parseScoring() {
-  const p1 = num($('sc1').value), p3 = num($('sc3').value);
-  const p2a = $('sc2').value.split(/[\/;|]/).map(num);
-  if (!isFinite(p1) || !isFinite(p3) || p2a.length !== 4 || p2a.some(v => !isFinite(v))) throw new Error('Thang điểm chưa đúng định dạng (Phần II cần 4 số, ví dụ 0,1 / 0,25 / 0,5 / 1).');
-  return { p1, p2: [0, ...p2a], p3 };
+/* ---- Thang điểm tuỳ biến: nhập điểm mỗi câu hoặc tổng điểm từng phần ---- */
+const P2R = [0.1, 0.25, 0.5, 1];
+const n4 = (x, d = 4) => Math.round(x * 10 ** d) / 10 ** d;
+const fmtS = x => String(n4(x)).replace('.', ',');
+function scoreTableHtml(px, n, opt) {
+  const B = opt.B, tlEdit = opt.tlEdit !== false;
+  const row = (k, name, cnt, per) => `<tr data-k="${k}" class="${cnt ? '' : 'off'}"><td>${name}</td><td class="c">${cnt || '—'}</td><td>${per}</td><td><input id="${px}T${k}" inputmode="decimal" ${cnt ? '' : 'disabled'}></td></tr>`;
+  return `<div class="scroll"><table class="tbl sctbl" id="${px}Tbl"><tr><th>Phần</th><th>Số câu</th><th>Điểm mỗi câu</th><th>Tổng điểm phần</th></tr>
+    ${row(1, 'I. Nhiều lựa chọn', n.n1, `<input id="${px}1" inputmode="decimal" ${n.n1 ? '' : 'disabled'}>`)}
+    ${row(2, 'II. Đúng / sai', n.n2, `<input id="${px}2" title="Điểm khi đúng 1 / 2 / 3 / 4 ý" ${n.n2 ? '' : 'disabled'}><div class="small mute">đúng 1 / 2 / 3 / 4 ý</div>`)}
+    ${row(3, 'III. Trả lời ngắn', n.n3, `<input id="${px}3" inputmode="decimal" ${n.n3 ? '' : 'disabled'}>`)}
+    ${B ? `<tr data-k="4"><td>IV. Tự luận</td><td class="c">${n.n4 || '—'}</td><td class="small mute">giám khảo chấm tay</td><td><input id="${px}4" inputmode="decimal" ${tlEdit ? '' : 'disabled title="Điểm tối đa Phần IV gắn với ô tô trên phiếu, không đổi sau khi trộn"'}></td></tr>` : ''}
+    <tr><td colspan="3"><b>Tổng điểm bài</b></td><td class="c"><b class="sctot" id="${px}Tot"></b></td></tr></table></div>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="${px}Bo">Theo mẫu Bộ (0,25 · Đ/S 0,1–0,25–0,5–1 · 0,25)</button><button type="button" class="btn sm" id="${px}Ten">⚖ Chia lại cho đủ 10 điểm</button></div>
+    <div class="small" id="${px}Msg" style="margin-top:4px"></div>
+    <div class="small mute">Nhập <b>điểm mỗi câu</b> hoặc <b>tổng điểm phần</b> – ô còn lại tự tính. Phần không có câu thì bỏ qua.</div>`;
 }
+// gắn xử lí cho bảng thang điểm; trả về hàm lấy giá trị
+function scoreTableBind(px, n, scoring, tlMax, B) {
+  const g = id => $(px + id);
+  const cnt = { 1: n.n1, 2: n.n2, 3: n.n3 };
+  const st = { c1: scoring.p1, tiers: scoring.p2.slice(1), c3: scoring.p3, t4: tlMax || 0 };
+  const tot = k => k === 1 ? st.c1 * cnt[1] : k === 2 ? st.tiers[3] * cnt[2] : st.c3 * cnt[3];
+  const paint = (skip) => {
+    if (skip !== '1' && g('1')) g('1').value = fmtS(st.c1);
+    if (skip !== '2' && g('2')) g('2').value = st.tiers.map(fmtS).join('/');
+    if (skip !== '3' && g('3')) g('3').value = fmtS(st.c3);
+    for (const k of [1, 2, 3]) if (skip !== 'T' + k) g('T' + k).value = cnt[k] ? fmtS(tot(k)) : '';
+    if (B && skip !== '4' && g('4')) g('4').value = fmtS(st.t4);
+    const T = tot(1) + tot(2) + tot(3) + (B ? st.t4 : 0);
+    g('Tot').textContent = fmtS(n4(T, 2));
+    g('Msg').innerHTML = Math.abs(T - 10) < 0.005 ? '<span class="scok">✔ Tổng đúng 10 điểm.</span>' : `<span class="scwarn">⚠ Tổng hiện là ${fmtS(n4(T, 2))} điểm – bấm “Chia lại cho đủ 10 điểm” hoặc sửa từng phần.</span>`;
+  };
+  const on = (id, fn) => { const el = g(id); if (el) el.addEventListener('input', () => { fn(el.value); paint(id); }); };
+  on('1', v => { const x = num(v); if (isFinite(x) && x >= 0) st.c1 = x; });
+  on('3', v => { const x = num(v); if (isFinite(x) && x >= 0) st.c3 = x; });
+  on('2', v => { const a = v.split(/[\/;|]/).map(num); if (a.length === 4 && a.every(x => isFinite(x) && x >= 0)) st.tiers = a; });
+  on('T1', v => { const x = num(v); if (isFinite(x) && x >= 0 && cnt[1]) st.c1 = n4(x / cnt[1], 6); });
+  on('T3', v => { const x = num(v); if (isFinite(x) && x >= 0 && cnt[3]) st.c3 = n4(x / cnt[3], 6); });
+  on('T2', v => { const x = num(v); if (isFinite(x) && x >= 0 && cnt[2]) { const per = x / cnt[2], r = st.tiers[3] ? st.tiers.map(t => t / st.tiers[3]) : P2R; st.tiers = r.map(t => n4(t * per, 6)); } });
+  on('4', v => { const x = num(v); if (isFinite(x) && x >= 0) st.t4 = x; });
+  g('Bo').onclick = () => { st.c1 = 0.25; st.tiers = P2R.slice(); st.c3 = 0.25; paint(); };
+  g('Ten').onclick = () => {
+    const tn = tot(1) + tot(2) + tot(3), target = 10 - (B ? st.t4 : 0);
+    if (target <= 0) return toast('Điểm tự luận đã từ 10 trở lên.');
+    if (!tn) return toast('Chưa có điểm phần trắc nghiệm để chia.');
+    const f = target / tn;
+    st.c1 = n4(st.c1 * f, 6); st.c3 = n4(st.c3 * f, 6); st.tiers = st.tiers.map(t => n4(t * f, 6));
+    paint();
+  };
+  paint();
+  return () => {
+    if (st.tiers.some(x => !isFinite(x)) || ![st.c1, st.c3, st.t4].every(isFinite)) throw new Error('Thang điểm chưa đúng (Phần II cần 4 số, ví dụ 0,1 / 0,25 / 0,5 / 1).');
+    return { scoring: { p1: st.c1, p2: [0, ...st.tiers], p3: st.c3 }, tlMax: st.t4 };
+  };
+}
+let scoreGet = null;
+function scoreInit(m) {
+  const B = S.mode === 'B', n = { n1: m.n1, n2: m.n2, n3: m.n3, n4: m.n4 || 0 };
+  $('scBox').innerHTML = scoreTableHtml('sc', n, { B });
+  const def = { p1: 0.25, p2: [0, ...P2R], p3: 0.25 };
+  scoreGet = scoreTableBind('sc', n, def, B ? 3 : 0, B);
+}
+function parseScoring() { return scoreGet().scoring; }
 $('btnGen').addEventListener('click', async () => {
   const m = S.model; if (!m) return;
   const st = $('genStatus');
   try {
     const missing = m.q1.filter(q => !q.key).length + m.q2.filter(q => !q.key || q.key.some(v => !v)).length + m.q3.filter(q => !q.key).length;
     if (missing) throw new Error(`Còn ${missing} câu chưa có đáp án — mở “Xem / sửa đáp án” để bổ sung.`);
-    const tlMax = S.mode === 'B' ? num($('sc4').value) : 0;
+    const tlMax = S.mode === 'B' ? scoreGet().tlMax : 0;
     if (S.mode === 'B' && !(tlMax > 0 && tlMax <= 9.75)) throw new Error('Điểm tối đa Phần IV phải từ 0,25 đến 9,75.');
     if (m.n1 > 40 || m.n2 > 8 || m.n3 > (S.mode === 'A' ? 6 : 10)) throw new Error(S.mode === 'A' ? 'Phiếu mẫu Bộ tối đa 40 / 8 / 6 câu.' : 'Số câu vượt mẫu phiếu (tối đa 40 / 8 / 10).');
     if (sheetLayout({ type: S.mode, n1: m.n1, n2: m.n2, n3: m.n3, tlMax }).overflow) throw new Error('Số câu trắc nghiệm không vừa một mặt phiếu A4 — hãy giảm số câu.');
@@ -2219,7 +2387,7 @@ let lastCh = null;
 function onChExam() {
   const e = curExam();
   const changed = (e ? e.id : null) !== lastCh; lastCh = e ? e.id : null;
-  $('chInfo').innerHTML = e ? `Mã đề: <b>${e.codes.map(c => c.code).join(', ')}</b> · ${e.n1}/${e.n2}/${e.n3} câu${typeOf(e) === 'B' ? ` + tự luận (tối đa ${fmt(e.tlMax)} đ)` : ''} · Thang điểm: I ${fmt(e.scoring.p1)}/câu; II ${e.scoring.p2.slice(1).map(fmt).join('–')}; III ${fmt(e.scoring.p3)}/câu` : 'Chưa có kì thi. Trộn đề ở bước 1 hoặc nhập gói đáp án.';
+  $('chInfo').innerHTML = e ? `Mã đề: <b>${e.codes.map(c => c.code).join(', ')}</b> · ${e.n1}/${e.n2}/${e.n3} câu${typeOf(e) === 'B' ? ` + tự luận (tối đa ${fmt(e.tlMax)} đ)` : ''} · Thang điểm: I ${fmtS(e.scoring.p1)}/câu; II ${e.scoring.p2.slice(1).map(fmtS).join('–')}; III ${fmtS(e.scoring.p3)}/câu` : 'Chưa có kì thi. Trộn đề ở bước 1 hoặc nhập gói đáp án.';
   $('stuCount').textContent = e ? `(${(e.students || []).length} học sinh)` : '';
   $('stuPrev').innerHTML = e && e.students && e.students.length ? 'Đã có: ' + e.students.slice(0, 6).map(s => `${esc(s.sbd)} ${esc(s.name)}`).join('; ') + (e.students.length > 6 ? '…' : '') : '';
   if (changed) { Q.items = []; Q.cur = null; renderQueue(); $('review').innerHTML = ''; keyEdit = false; }
@@ -2246,7 +2414,16 @@ function renderKeys() {
     else h += `<tr><td>${esc(c.code)}</td><td>${p1(c)}</td>${e.n2 ? `<td>${p2(c)}</td>` : ''}${e.n3 ? `<td>${p3(c)}</td>` : ''}</tr>`;
   });
   h += '</table></div>';
+  h += `<h3 style="margin-top:14px">Thang điểm</h3>${scoreTableHtml('ks', { n1: e.n1, n2: e.n2, n3: e.n3, n4: e.n4 || 0 }, { B: typeOf(e) === 'B', tlEdit: false })}<div class="row" style="margin-top:6px"><button class="btn sm pri" id="ksSave">💾 Lưu thang điểm</button><span class="small mute">Lưu xong, điểm mọi bài đã chấm tự tính lại.</span></div>`;
   box.innerHTML = h;
+  const ksGet = scoreTableBind('ks', { n1: e.n1, n2: e.n2, n3: e.n3 }, e.scoring, e.tlMax || 0, typeOf(e) === 'B');
+  $('ksSave').onclick = async () => {
+    try { e.scoring = ksGet().scoring; await Store.saveExam(e); } catch (er) { return toast('Không lưu được: ' + (er.message || er)); }
+    toast('Đã lưu thang điểm. Điểm các bài đã chấm tự tính lại.', 3500);
+    for (const it of Q.items) if (it.ans) evalItem(it, e);
+    renderQueue(); const cur = Q.items.find(x => x.id === Q.cur); if (cur && cur.ans) drawReview(cur);
+    try { onChExam(); } catch (er) { }
+  };
   if ($('keyEditBtn')) $('keyEditBtn').onclick = () => { keyEdit = true; renderKeys(); };
   if ($('keyCancel')) $('keyCancel').onclick = () => { keyEdit = false; renderKeys(); };
   if ($('keySave')) $('keySave').onclick = saveKeys;
@@ -2961,6 +3138,7 @@ const setBadge = h => { const b = $('storeBadge'); if (b) b.innerHTML = h; };
 window.addEventListener('error', ev => { console.error(ev.error || ev.message); if (/Đang kết nối/.test($('storeBadge').textContent)) setBadge('⚠ Lỗi khởi động: ' + esc(String(ev.message || '').slice(0, 120))); });
 window.addEventListener('unhandledrejection', ev => console.error('unhandled', ev.reason));
 (async function init() {
+  if (new URLSearchParams(location.search).has('lt')) { document.body.classList.add('student'); return; }
   try {
     let m = 'A'; try { m = localStorage.getItem('tdcp:mode') || 'A'; } catch (e) { }
     try { setMode(m, true); } catch (e) { console.error(e); }
@@ -2983,6 +3161,608 @@ window.addEventListener('unhandledrejection', ev => console.error('unhandled', e
   try { await refreshExams(); } catch (e) { console.error(e); }
   try { drawPreview(); } catch (e) { console.error(e); }
 })();
+
+</script>
+<script>
+const GAS_CODE = "/**\n * MÁY CHỦ LUYỆN TẬP ONLINE – dán toàn bộ vào Apps Script của Google Sheet\n * (Tiện ích mở rộng → Apps Script), rồi Triển khai → Ứng dụng web.\n * Đừng chia sẻ MÃ QUẢN LÍ bên dưới cho học sinh.\n */\nconst ADMIN_KEY = '__ADMIN_KEY__';\nconst VERSION = 1;\nconst TZ = 'Asia/Ho_Chi_Minh';\nconst FOLDER = 'Luyen tap online - de luyen';\nconst SH_TEST = 'BaiLuyen', SH_ATT = 'LuotLam';\nconst H_TEST = ['Mã bài', 'Tên bài', 'Phần', 'Số câu', 'Thời gian (phút)', 'Mở cho làm', 'Cho xem điểm', 'Cho xem đáp án', 'Được làm lại', 'Số câu trong đề gốc', 'File', 'Ngày tạo'];\nconst H_ATT = ['Mã lượt', 'Mã bài', 'Họ tên', 'Lớp', 'Bắt đầu', 'Kế hoạch', 'Trạng thái', 'Bài làm', 'Điểm', 'Nộp lúc'];\nconst H_RES = ['STT', 'Nộp lúc', 'Họ tên', 'Lớp', 'Đúng / tổng', 'Điểm (thang 10)', 'Thời gian làm', 'Nộp trễ', 'Chi tiết', 'Mã lượt'];\n\nfunction doGet(e) { return handle_(e && e.parameter ? e.parameter : {}); }\nfunction doPost(e) { let p = {}; try { p = JSON.parse(e.postData.contents); } catch (x) { } return handle_(p); }\nfunction out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction handle_(p) {\n  try {\n    const a = p.action || 'ping';\n    const ADMIN = { ping: 1, create: 1, list: 1, update: 1, results: 1, remove: 1 };\n    if (ADMIN[a] && p.key !== ADMIN_KEY) return out_({ ok: false, error: 'Sai mã quản lí (giáo viên).' });\n    const F = { ping: ping_, create: create_, list: list_, update: update_, results: results_, remove: remove_, info: info_, start: start_, resume: resume_, submit: submit_, result: result_ }[a];\n    if (!F) return out_({ ok: false, error: 'Yêu cầu không hợp lệ.' });\n    return out_(F(p));\n  } catch (err) { return out_({ ok: false, error: String(err && err.message || err) }); }\n}\n\n/* ---------- tiện ích ---------- */\nfunction ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }\nfunction sheet_(name, head) {\n  const s = ss_(); let sh = s.getSheetByName(name);\n  if (!sh) { sh = s.insertSheet(name); sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#dbe7f6'); sh.setFrozenRows(1); }\n  return sh;\n}\nfunction now_() { return Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm:ss'); }\nfunction bool_(v) { return v === true || v === 'TRUE' || v === 'true' || v === 1 || v === '1'; }\nfunction findRow_(sh, col, val) {\n  const r = sh.getRange(2, col, Math.max(1, sh.getLastRow() - 1), 1).createTextFinder(String(val)).matchEntireCell(true).findNext();\n  return r ? r.getRow() : 0;\n}\nfunction folder_() { const it = DriveApp.getFoldersByName(FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER); }\nfunction testRow_(code) {\n  const sh = sheet_(SH_TEST, H_TEST); const r = findRow_(sh, 1, code);\n  if (!r) throw new Error('Không tìm thấy bài luyện ' + code + '.');\n  const v = sh.getRange(r, 1, 1, H_TEST.length).getValues()[0];\n  return { row: r, code: String(v[0]), title: v[1], part: +v[2], n: +v[3], minutes: +v[4], open: bool_(v[5]), showScore: bool_(v[6]), showKey: bool_(v[7]), retry: bool_(v[8]), pool: +v[9], fileId: v[10], created: v[11] };\n}\nfunction bank_(t) {\n  const c = CacheService.getScriptCache(), k = 'B_' + t.code + '_' + t.fileId;\n  const cnt = c.get(k + '_n');\n  if (cnt) { const parts = c.getAll(Array.from({ length: +cnt }, (_, i) => k + '_' + i)); let s = ''; for (let i = 0; i < +cnt; i++) { if (parts[k + '_' + i] == null) { s = null; break; } s += parts[k + '_' + i]; } if (s) return JSON.parse(s); }\n  const s = DriveApp.getFileById(t.fileId).getBlob().getDataAsString('UTF-8');\n  try { const o = {}; const n = Math.ceil(s.length / 90000); for (let i = 0; i < n; i++) o[k + '_' + i] = s.slice(i * 90000, (i + 1) * 90000); o[k + '_n'] = String(n); if (n < 200) c.putAll(o, 21600); } catch (e) { }\n  return JSON.parse(s);\n}\nfunction shuffle_(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }\nfunction resSheet_(t) { return sheet_('KQ_' + t.code, H_RES); }\nfunction norm_(s) { return String(s || '').trim().replace(/\\s+/g, ' ').toLowerCase(); }\nfunction p3eq_(a, b) {\n  a = String(a || '').replace(/\\s/g, '').replace(/\\./g, ','); b = String(b || '').replace(/\\s/g, '').replace(/\\./g, ',');\n  if (!a) return false; if (a === b) return true;\n  const x = parseFloat(a.replace(',', '.')), y = parseFloat(b.replace(',', '.'));\n  return !isNaN(x) && !isNaN(y) && /^-?[\\d,]+$/.test(a) && Math.abs(x - y) < 1e-9;\n}\n\n/* ---------- giáo viên ---------- */\nfunction ping_() { sheet_(SH_TEST, H_TEST); sheet_(SH_ATT, H_ATT); return { ok: true, version: VERSION, sheetUrl: ss_().getUrl(), sheetName: ss_().getName() }; }\nfunction create_(p) {\n  const b = p.bank; if (!b || !b.units || !b.units.length) throw new Error('Đề luyện trống.');\n  const code = Utilities.getUuid().replace(/-/g, '').slice(0, 6).toUpperCase();\n  const f = folder_().createFile(Utilities.newBlob(JSON.stringify(b), 'application/json', code + '.json'));\n  const pool = b.units.reduce((s, u) => s + u.qs.length, 0);\n  const n = Math.max(1, Math.min(+p.n || pool, pool));\n  const sh = sheet_(SH_TEST, H_TEST);\n  sh.appendRow([code, p.title || ('Luyện tập ' + code), +b.part, n, +p.minutes || 15, p.open !== false, !!p.showScore, !!p.showKey, p.retry !== false, pool, f.getId(), now_()]);\n  const r = sh.getLastRow(); sh.getRange(r, 6, 1, 4).insertCheckboxes();\n  resSheet_({ code: code });\n  return { ok: true, code: code };\n}\nfunction list_() {\n  const sh = sheet_(SH_TEST, H_TEST); const n = sh.getLastRow() - 1;\n  if (n < 1) return { ok: true, tests: [], sheetUrl: ss_().getUrl() };\n  const v = sh.getRange(2, 1, n, H_TEST.length).getValues();\n  return { ok: true, sheetUrl: ss_().getUrl(), tests: v.filter(r => r[0]).map(r => { const rs = ss_().getSheetByName('KQ_' + r[0]); return { code: String(r[0]), title: r[1], part: +r[2], n: +r[3], minutes: +r[4], open: bool_(r[5]), showScore: bool_(r[6]), showKey: bool_(r[7]), retry: bool_(r[8]), pool: +r[9], created: String(r[11]), count: rs ? Math.max(0, rs.getLastRow() - 1) : 0 }; }) };\n}\nfunction update_(p) {\n  const t = testRow_(p.code); const sh = sheet_(SH_TEST, H_TEST);\n  const set = (col, v) => sh.getRange(t.row, col).setValue(v);\n  if ('title' in p) set(2, p.title);\n  if ('n' in p) set(4, Math.max(1, Math.min(+p.n, t.pool)));\n  if ('minutes' in p) set(5, +p.minutes);\n  if ('open' in p) set(6, !!p.open);\n  if ('showScore' in p) set(7, !!p.showScore);\n  if ('showKey' in p) set(8, !!p.showKey);\n  if ('retry' in p) set(9, !!p.retry);\n  return { ok: true };\n}\nfunction results_(p) {\n  const t = testRow_(p.code); const sh = resSheet_(t); const n = sh.getLastRow() - 1;\n  const rows = n > 0 ? sh.getRange(2, 1, n, H_RES.length).getDisplayValues() : [];\n  return { ok: true, head: H_RES, rows: rows, title: t.title, part: t.part };\n}\nfunction remove_(p) {\n  const t = testRow_(p.code);\n  sheet_(SH_TEST, H_TEST).deleteRow(t.row);\n  try { DriveApp.getFileById(t.fileId).setTrashed(true); } catch (e) { }\n  return { ok: true };\n}\n\n/* ---------- học sinh ---------- */\nfunction info_(p) {\n  const t = testRow_(p.code);\n  return { ok: true, code: t.code, title: t.title, part: t.part, n: t.n, minutes: t.minutes, open: t.open, retry: t.retry };\n}\nfunction payload_(t, bank, plan) {\n  const seen = {};\n  return plan.map(pl => {\n    const u = bank.units[pl.u], q = u.qs[pl.q];\n    const o = { stem: q.stem };\n    if (u.intro && !seen[pl.u]) { o.intro = u.intro; seen[pl.u] = 1; }\n    if (bank.part === 1) o.opts = pl.perm.map(i => q.opts[i]);\n    if (bank.part === 2) o.items = q.items;\n    return o;\n  });\n}\nfunction start_(p) {\n  const t = testRow_(p.code);\n  if (!t.open) throw new Error('Bài luyện đang khoá, chưa cho làm.');\n  const name = String(p.name || '').trim(), cls = String(p.cls || '').trim();\n  if (name.length < 2) throw new Error('Nhập họ tên.');\n  const att = sheet_(SH_ATT, H_ATT);\n  if (!t.retry) {\n    const n = att.getLastRow() - 1;\n    if (n > 0) {\n      const v = att.getRange(2, 1, n, 7).getValues();\n      if (v.some(r => r[1] === t.code && norm_(r[2]) === norm_(name) && norm_(r[3]) === norm_(cls) && r[6] === 'đã nộp')) throw new Error('Em đã làm bài này rồi (mỗi học sinh chỉ được làm 1 lần).');\n    }\n  }\n  const bank = bank_(t);\n  const units = bank.units.map((u, i) => ({ i: i, k: u.qs.length }));\n  const order = shuffle_(units);\n  const pick = []; let total = 0;\n  for (const u of order) { if (total >= t.n) break; if (total + u.k > t.n && total > 0) continue; pick.push(u.i); total += u.k; }\n  if (bank.keepOrder) pick.sort((a, b) => a - b);\n  const plan = [];\n  for (const ui of pick) bank.units[ui].qs.forEach((q, qi) => {\n    let perm = [0, 1, 2, 3];\n    if (bank.part === 1 && bank.shuffleOpt && !q.lock) perm = shuffle_(perm);\n    plan.push({ u: ui, q: qi, perm: perm });\n  });\n  const id = Utilities.getUuid();\n  const startMs = Date.now();\n  att.appendRow([id, t.code, name, cls, startMs, JSON.stringify(plan), 'đang làm', '', '', '']);\n  return { ok: true, attempt: id, title: t.title, part: t.part, minutes: t.minutes, remain: t.minutes * 60, questions: payload_(t, bank, plan) };\n}\nfunction attempt_(id) {\n  const sh = sheet_(SH_ATT, H_ATT); const r = findRow_(sh, 1, id);\n  if (!r) throw new Error('Không tìm thấy lượt làm bài.');\n  const v = sh.getRange(r, 1, 1, H_ATT.length).getValues()[0];\n  return { row: r, id: v[0], code: String(v[1]), name: v[2], cls: v[3], start: +v[4], plan: JSON.parse(v[5]), status: v[6], answers: v[7] ? JSON.parse(v[7]) : null, score: v[8], sub: v[9] };\n}\nfunction resume_(p) {\n  const a = attempt_(p.attempt), t = testRow_(a.code);\n  if (a.status === 'đã nộp') return result_(p);\n  const bank = bank_(t);\n  return { ok: true, attempt: a.id, title: t.title, part: t.part, minutes: t.minutes, name: a.name, cls: a.cls, remain: Math.max(0, Math.round((a.start + t.minutes * 60000 - Date.now()) / 1000)), questions: payload_(t, bank, a.plan) };\n}\nfunction grade_(bank, plan, ans) {\n  let right = 0, pts = 0; const det = [];\n  plan.forEach((pl, i) => {\n    const q = bank.units[pl.u].qs[pl.q]; const x = ans[i];\n    if (bank.part === 1) {\n      const key = 'ABCD'[pl.perm.indexOf('ABCD'.indexOf(q.key))]; const ok = x === key;\n      if (ok) right++; det.push({ a: x || '', k: key, ok: ok });\n    } else if (bank.part === 2) {\n      const xs = x || []; let c = 0; for (let j = 0; j < 4; j++) if (xs[j] && xs[j] === q.key[j]) c++;\n      const pt = [0, 0.1, 0.25, 0.5, 1][c]; pts += pt; if (c === 4) right++;\n      det.push({ a: [0, 1, 2, 3].map(j => xs[j] || '-').join(''), k: q.key.join(''), c: c, ok: c === 4 });\n    } else {\n      const ok = p3eq_(x, q.key); if (ok) right++; det.push({ a: x || '', k: q.key, ok: ok });\n    }\n  });\n  const n = plan.length;\n  const score = n ? Math.round((bank.part === 2 ? pts / n : right / n) * 1000) / 100 : 0;\n  return { right: right, n: n, score: score, det: det };\n}\nfunction submit_(p) {\n  const lock = LockService.getScriptLock(); lock.waitLock(20000);\n  try {\n    const a = attempt_(p.attempt);\n    if (a.status === 'đã nộp') return result_(p);\n    const t = testRow_(a.code); const bank = bank_(t);\n    const ans = Array.isArray(p.answers) ? p.answers : [];\n    const g = grade_(bank, a.plan, ans);\n    const used = Math.round((Date.now() - a.start) / 1000);\n    const late = used > t.minutes * 60 + 90;\n    const sh = sheet_(SH_ATT, H_ATT);\n    sh.getRange(a.row, 7, 1, 4).setValues([['đã nộp', JSON.stringify(ans), g.score, now_()]]);\n    a.answers = ans;\n    const rs = resSheet_(t);\n    const detail = g.det.map((d, i) => (i + 1) + ':' + (d.a || '–') + (d.ok ? '✓' : '✗')).join(' ');\n    rs.appendRow([rs.getLastRow(), now_(), a.name, a.cls, g.right + '/' + g.n, g.score, Math.floor(used / 60) + ' phút ' + (used % 60) + ' giây', late ? 'trễ' : '', detail, a.id]);\n    return view_(t, a, g);\n  } finally { lock.releaseLock(); }\n}\nfunction view_(t, a, g) {\n  const o = { ok: true, submitted: true, title: t.title, part: t.part, name: a.name, cls: a.cls, showScore: t.showScore, showKey: t.showKey };\n  if (t.showScore) { o.score = g.score; o.right = g.right; o.n = g.n; }\n  if (t.showKey) {\n    const bank = bank_(t);\n    o.questions = payload_(t, bank, a.plan); o.detail = g.det; o.answers = a.answers;\n  }\n  return o;\n}\nfunction result_(p) {\n  const a = attempt_(p.attempt), t = testRow_(a.code);\n  if (a.status !== 'đã nộp') return { ok: true, submitted: false };\n  const bank = (t.showScore || t.showKey) ? bank_(t) : null;\n  const g = bank ? grade_(bank, a.plan, a.answers || []) : null;\n  return view_(t, a, g || {});\n}\n";
+/* ============================================================
+   online.js — Luyện tập online: chuyển đề Word sang HTML, trang giáo viên, trang học sinh
+   ============================================================ */
+const A_NS = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+const R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const WPD_NS = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
+const V_NS = 'urn:schemas-microsoft-com:vml';
+const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- OMML → MathML ---------- */
+const isM = (n, name) => n && n.nodeType === 1 && n.namespaceURI === M_NS && (!name || n.localName === name);
+const mK = (n, name) => n ? elKids(n).find(c => isM(c, name)) || null : null;
+const mKs = (n, name) => n ? elKids(n).filter(c => isM(c, name)) : [];
+function mVal(pr, name, def) {
+  const x = mK(pr, name); if (!x) return def;
+  const v = x.getAttributeNS(M_NS, 'val');
+  return v === null ? (x.hasAttribute('m:val') ? x.getAttribute('m:val') : def) : v;
+}
+const mOn = (pr, name) => { const v = mVal(pr, name, null); return v !== null && !/^(0|off|false)$/i.test(v); };
+const ACC = { '\u0302': '^', '\u0303': '~', '\u0304': '¯', '\u0305': '¯', '\u0307': '˙', '\u0308': '¨', '\u030C': 'ˇ', '\u0306': '˘', '\u0301': '´', '\u0300': '`', '\u20D7': '→', '\u20D6': '←', '\u20E1': '↔', '\u20D1': '⇀', '\u20D0': '↼' };
+function mTok(t, plain) {
+  let o = '';
+  const re = /(\d+(?:[.,]\d+)*)|(\p{L}\p{M}*)|(\s+)|([\s\S])/gu;
+  let m, word = '';
+  const flush = () => { if (word) { o += plain ? `<mi mathvariant="normal">${escH(word)}</mi>` : ''; word = ''; } };
+  while ((m = re.exec(t))) {
+    if (m[2]) { if (plain) word += m[2]; else o += `<mi>${escH(m[2])}</mi>`; continue; }
+    flush();
+    if (m[1]) o += `<mn>${escH(m[1])}</mn>`;
+    else if (m[3]) o += plain ? '<mspace width="0.25em"/>' : '';
+    else { let c = m[4]; if (c === '-') c = '−'; else if (c === '*') c = '∗'; o += `<mo>${escH(c)}</mo>`; }
+  }
+  flush();
+  return o;
+}
+function mRow(n) { return '<mrow>' + (n ? elKids(n).map(mml).join('') : '') + '</mrow>'; }
+function mml(n) {
+  if (n.nodeType !== 1) return '';
+  if (n.namespaceURI !== M_NS) {
+    if (isW(n, 'r')) { const t = nodeText(n); return t ? `<mtext>${escH(t)}</mtext>` : ''; }
+    return '';
+  }
+  const ln = n.localName;
+  if (/Pr$/.test(ln)) return '';
+  const pr = mK(n, ln + 'Pr');
+  switch (ln) {
+    case 'oMath': case 'e': case 'num': case 'den': case 'sub': case 'sup': case 'deg': case 'lim': case 'fName':
+      return mRow(n);
+    case 'r': {
+      const t = mKs(n, 't').map(x => x.textContent).join('');
+      const rp = mK(n, 'rPr');
+      if (mK(rp, 'nor')) return `<mtext>${escH(t)}</mtext>`;
+      const sty = mVal(rp, 'sty', 'i');
+      return mTok(t, sty === 'p' || sty === 'b');
+    }
+    case 'f': {
+      const ty = mVal(pr, 'type', 'bar'), a = mRow(mK(n, 'num')), b = mRow(mK(n, 'den'));
+      if (ty === 'lin') return `<mrow>${a}<mo>/</mo>${b}</mrow>`;
+      if (ty === 'noBar') return `<mfrac linethickness="0">${a}${b}</mfrac>`;
+      return `<mfrac>${a}${b}</mfrac>`;
+    }
+    case 'sSub': return `<msub>${mRow(mK(n, 'e'))}${mRow(mK(n, 'sub'))}</msub>`;
+    case 'sSup': return `<msup>${mRow(mK(n, 'e'))}${mRow(mK(n, 'sup'))}</msup>`;
+    case 'sSubSup': return `<msubsup>${mRow(mK(n, 'e'))}${mRow(mK(n, 'sub'))}${mRow(mK(n, 'sup'))}</msubsup>`;
+    case 'sPre': return `<mmultiscripts>${mRow(mK(n, 'e'))}<mprescripts/>${mRow(mK(n, 'sub'))}${mRow(mK(n, 'sup'))}</mmultiscripts>`;
+    case 'rad': {
+      const deg = mK(n, 'deg');
+      if (mOn(pr, 'degHide') || !deg || !elKids(deg).some(c => !/Pr$/.test(c.localName))) return `<msqrt>${mRow(mK(n, 'e'))}</msqrt>`;
+      return `<mroot>${mRow(mK(n, 'e'))}${mRow(deg)}</mroot>`;
+    }
+    case 'd': {
+      const beg = mVal(pr, 'begChr', '('), end = mVal(pr, 'endChr', ')'), sep = mVal(pr, 'sepChr', '|');
+      const es = mKs(n, 'e').map(mRow);
+      return `<mrow>${beg ? `<mo fence="true">${escH(beg)}</mo>` : ''}${es.join(sep ? `<mo separator="true">${escH(sep)}</mo>` : '')}${end ? `<mo fence="true">${escH(end)}</mo>` : ''}</mrow>`;
+    }
+    case 'nary': {
+      const chr = mVal(pr, 'chr', '∫');
+      const loc = mVal(pr, 'limLoc', /[∫∮∯∰]/.test(chr) ? 'subSup' : 'undOvr');
+      const op = `<mo largeop="true" movablelimits="false">${escH(chr)}</mo>`;
+      const sh = mOn(pr, 'subHide'), uh = mOn(pr, 'supHide');
+      const sub = mRow(mK(n, 'sub')), sup = mRow(mK(n, 'sup'));
+      let base;
+      if (sh && uh) base = op;
+      else if (loc === 'undOvr') base = sh ? `<mover>${op}${sup}</mover>` : uh ? `<munder>${op}${sub}</munder>` : `<munderover>${op}${sub}${sup}</munderover>`;
+      else base = sh ? `<msup>${op}${sup}</msup>` : uh ? `<msub>${op}${sub}</msub>` : `<msubsup>${op}${sub}${sup}</msubsup>`;
+      return `<mrow>${base}${mRow(mK(n, 'e'))}</mrow>`;
+    }
+    case 'func': return `<mrow>${mRow(mK(n, 'fName'))}<mo>&#x2061;</mo>${mRow(mK(n, 'e'))}</mrow>`;
+    case 'acc': { const c = mVal(pr, 'chr', '\u0302'); return `<mover accent="true">${mRow(mK(n, 'e'))}<mo>${escH(ACC[c] || c)}</mo></mover>`; }
+    case 'bar': return mVal(pr, 'pos', 'bot') === 'top' ? `<mover accent="true">${mRow(mK(n, 'e'))}<mo>¯</mo></mover>` : `<munder accentunder="true">${mRow(mK(n, 'e'))}<mo>_</mo></munder>`;
+    case 'groupChr': {
+      const c = mVal(pr, 'chr', '\u23DF'), pos = mVal(pr, 'pos', 'bot');
+      return pos === 'top' ? `<mover>${mRow(mK(n, 'e'))}<mo>${escH(c)}</mo></mover>` : `<munder>${mRow(mK(n, 'e'))}<mo>${escH(c)}</mo></munder>`;
+    }
+    case 'limLow': return `<munder>${mRow(mK(n, 'e'))}${mRow(mK(n, 'lim'))}</munder>`;
+    case 'limUpp': return `<mover>${mRow(mK(n, 'e'))}${mRow(mK(n, 'lim'))}</mover>`;
+    case 'eqArr': return `<mtable columnalign="left">${mKs(n, 'e').map(e => `<mtr><mtd>${mRow(e)}</mtd></mtr>`).join('')}</mtable>`;
+    case 'm': return `<mrow><mtable>${mKs(n, 'mr').map(r => `<mtr>${mKs(r, 'e').map(e => `<mtd>${mRow(e)}</mtd>`).join('')}</mtr>`).join('')}</mtable></mrow>`;
+    case 'borderBox': return `<menclose notation="box">${mRow(mK(n, 'e'))}</menclose>`;
+    case 'box': case 'phant': return mRow(mK(n, 'e'));
+    default: return elKids(n).map(mml).join('');
+  }
+}
+const mathHtml = (n, block) => `<math${block ? ' display="block"' : ''}>${mRow(n)}</math>`;
+
+/* ---------- Văn bản Word → HTML ---------- */
+const SYM = (() => {
+  const m = {}; const lo = 'abgdezhqiklmnxoprstufcyw', LO = 'αβγδεζηθικλμνξοπρστυφχψω';
+  for (let i = 0; i < lo.length; i++) { m[lo.charCodeAt(i)] = LO[i]; m[lo.toUpperCase().charCodeAt(i)] = LO[i].toUpperCase(); }
+  Object.assign(m, { 0x6A: 'ϕ', 0x76: 'ϖ', 0x4A: 'ϑ', 0xB0: '°', 0xB1: '±', 0xB4: '×', 0xB8: '÷', 0xA3: '≤', 0xB3: '≥', 0xB9: '≠', 0xBB: '≈', 0xAE: '→', 0xAC: '←', 0xAD: '↑', 0xAF: '↓', 0xAB: '↔', 0xDE: '⇒', 0xDB: '⇔', 0xA5: '∞', 0xD6: '√', 0xB6: '∂', 0x2D: '−', 0xBA: '≡', 0x5E: '⊥', 0xD7: '⋅', 0xB7: '•', 0x22: '∀', 0x24: '∃', 0xC6: '∅', 0xCE: '∈', 0xF2: '∫', 0xE5: '∑', 0xD5: '∏', 0x7E: '∼', 0xA2: '′', 0xB2: '″', 0xBC: '…', 0x2A: '∗', 0x3D: '=', 0x2B: '+' });
+  return m;
+})();
+const onOff = el => el && !/^(0|false|off|none)$/i.test(el.getAttributeNS(W_NS, 'val') || '');
+function imgHtml(rid, cx, cy, ctx) {
+  const src = rid && ctx.media.get(rid);
+  if (!src) { ctx.warn.add('Có hình hoặc công thức dạng ảnh WMF/EMF (MathType, Equation 3.0) hoặc hình vẽ bằng shape – không hiển thị được trên web. Nên dùng công thức Equation của Word và chèn hình dạng ảnh PNG/JPG.'); return '<span class="omiss">[hình không hiển thị được]</span>'; }
+  const w = cx ? Math.round(cx / 9525) : 0;
+  return `<img src="${src}" alt=""${w ? ` style="width:${w}px"` : ''}>`;
+}
+function drawingHtml(d, ctx) {
+  const blip = d.getElementsByTagNameNS(A_NS, 'blip')[0];
+  const ext = d.getElementsByTagNameNS(WPD_NS, 'extent')[0];
+  const cx = ext ? +ext.getAttribute('cx') : 0, cy = ext ? +ext.getAttribute('cy') : 0;
+  if (blip) return imgHtml(blip.getAttributeNS(R_NS, 'embed'), cx, cy, ctx);
+  const tb = d.getElementsByTagNameNS(W_NS, 'txbxContent')[0];
+  if (tb) return `<span class="otb">${elKids(tb).map(e => blockHtml(e, ctx)).join('')}</span>`;
+  return imgHtml(null, 0, 0, ctx);
+}
+function vmlHtml(n, ctx) {
+  const im = n.getElementsByTagNameNS(V_NS, 'imagedata')[0];
+  if (!im) return '';
+  const shape = im.parentNode; const st = (shape && shape.getAttribute('style')) || '';
+  const wm = /width:\s*([\d.]+)pt/.exec(st);
+  return imgHtml(im.getAttributeNS(R_NS, 'id'), wm ? +wm[1] * 12700 : 0, 0, ctx);
+}
+function runHtml(r, ctx) {
+  const rp = wKid(r, 'rPr');
+  let h = '';
+  for (const c of elKids(r)) {
+    if (c.namespaceURI === W_NS) {
+      const ln = c.localName;
+      if (ln === 't') h += escH(c.textContent.replace(/\u00a0/g, ' '));
+      else if (ln === 'tab') h += '<span class="otab"> </span>';
+      else if (ln === 'br' || ln === 'cr') h += '<br>';
+      else if (ln === 'sym') { const code = parseInt(c.getAttributeNS(W_NS, 'char') || '0', 16); const k = code >= 0xF000 ? code - 0xF000 : code; h += escH(SYM[k] || String.fromCharCode(code >= 0xF000 ? k : code)); }
+      else if (ln === 'drawing') h += drawingHtml(c, ctx);
+      else if (ln === 'pict' || ln === 'object') h += vmlHtml(c, ctx) || imgHtml(null, 0, 0, ctx);
+      else if (ln === 'noBreakHyphen') h += '‑';
+    } else if (c.localName === 'AlternateContent') {
+      const ch = elKids(c).find(x => x.localName === 'Choice'), fb = elKids(c).find(x => x.localName === 'Fallback');
+      const dr = ch && ch.getElementsByTagNameNS(W_NS, 'drawing')[0];
+      if (dr && dr.getElementsByTagNameNS(A_NS, 'blip')[0]) h += drawingHtml(dr, ctx);
+      else if (fb && fb.getElementsByTagNameNS(V_NS, 'imagedata')[0]) h += vmlHtml(fb, ctx);
+      else if (dr) h += drawingHtml(dr, ctx);
+    }
+  }
+  if (!h) return '';
+  if (rp) {
+    const va = wKid(rp, 'vertAlign'); const v = va && va.getAttributeNS(W_NS, 'val');
+    if (v === 'superscript') h = `<sup>${h}</sup>`; else if (v === 'subscript') h = `<sub>${h}</sub>`;
+    if (onOff(wKid(rp, 'b'))) h = `<b>${h}</b>`;
+    if (onOff(wKid(rp, 'i'))) h = `<i>${h}</i>`;
+    const u = wKid(rp, 'u'); if (u && (u.getAttributeNS(W_NS, 'val') || 'single') !== 'none') h = `<u>${h}</u>`;
+  }
+  return h;
+}
+function inlineHtml(nodes, ctx) {
+  let h = '';
+  for (const c of nodes) {
+    if (c.nodeType !== 1) continue;
+    if (isW(c, 'r')) h += runHtml(c, ctx);
+    else if (isM(c, 'oMathPara')) h += mKs(c, 'oMath').map(m => mathHtml(m, true)).join('');
+    else if (isM(c, 'oMath')) h += mathHtml(c, false);
+    else if (isW(c, 'pPr') || isW(c, 'rPr') || /^(bookmark|proofErr|permStart|permEnd|commentRange)/.test(c.localName)) continue;
+    else h += inlineHtml(elKids(c), ctx); // hyperlink, ins, smartTag, fldSimple, sdt…
+  }
+  return h;
+}
+function paraHtml(p, ctx) {
+  const pPr = wKid(p, 'pPr'); const jc = pPr && wKid(pPr, 'jc'); const al = jc && jc.getAttributeNS(W_NS, 'val');
+  const inner = inlineHtml(elKids(p), ctx);
+  if (!inner.replace(/<span class="otab"> <\/span>|\s|&nbsp;/g, '')) return '';
+  const st = al === 'center' ? ' style="text-align:center"' : al === 'right' || al === 'end' ? ' style="text-align:right"' : '';
+  return `<p${st}>${inner}</p>`;
+}
+function tableHtml(t, ctx) {
+  let h = '<div class="otw"><table class="otbl">';
+  for (const tr of elKids(t).filter(e => isW(e, 'tr'))) {
+    h += '<tr>';
+    for (const tc of elKids(tr).filter(e => isW(e, 'tc'))) {
+      const pr = wKid(tc, 'tcPr'); const gs = pr && wKid(pr, 'gridSpan'); const span = gs ? +gs.getAttributeNS(W_NS, 'val') : 1;
+      h += `<td${span > 1 ? ` colspan="${span}"` : ''}>${elKids(tc).map(e => blockHtml(e, ctx)).join('')}</td>`;
+    }
+    h += '</tr>';
+  }
+  return h + '</table></div>';
+}
+function blockHtml(e, ctx) {
+  if (isW(e, 'p')) return paraHtml(e, ctx);
+  if (isW(e, 'tbl')) return tableHtml(e, ctx);
+  if (isW(e, 'sdt')) { const c = wKid(e, 'sdtContent'); return c ? elKids(c).map(x => blockHtml(x, ctx)).join('') : ''; }
+  return '';
+}
+const blocksHtml = (els, ctx) => els.map(e => blockHtml(e, ctx)).join('');
+
+/* ảnh trong file Word → data URL (thu nhỏ ảnh lớn) */
+async function loadMedia(zip) {
+  const map = new Map();
+  const rf = zip.file('word/_rels/document.xml.rels'); if (!rf) return map;
+  const rels = new DOMParser().parseFromString(await rf.async('string'), 'application/xml');
+  const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp', svg: 'image/svg+xml' };
+  for (const r of Array.from(rels.getElementsByTagName('Relationship'))) {
+    if (!/\/image$/.test(r.getAttribute('Type') || '') || r.getAttribute('TargetMode') === 'External') continue;
+    const tg = r.getAttribute('Target').replace(/^\//, '').replace(/^(?!word\/)/, 'word/');
+    const f = zip.file(tg); const ext = (tg.split('.').pop() || '').toLowerCase();
+    if (!f || !MIME[ext]) continue;
+    let b64 = await f.async('base64');
+    if (b64.length > 330000 && ext !== 'svg' && ext !== 'gif') b64 = await shrinkImg(`data:${MIME[ext]};base64,${b64}`) || b64;
+    map.set(r.getAttribute('Id'), b64.startsWith('data:') ? b64 : `data:${MIME[ext]};base64,${b64}`);
+  }
+  return map;
+}
+async function shrinkImg(src) {
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const k = Math.min(1, 1100 / im.naturalWidth);
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  } catch (e) { return null; }
+}
+
+/* ---------- Đề Word → ngân hàng câu hỏi luyện tập ---------- */
+const RE_QLABEL = /^\s*C[âa]u\s*\d+\s*(?:\([^)]{0,40}\))?\s*[.:)\-–]?\s*/i;
+async function buildBank(buf) {
+  const model = await loadExamDocx(buf);
+  const doc = new DOMParser().parseFromString(model.xml, 'application/xml');
+  const an = analyzeDoc(doc, model.numXml);
+  const ctx = { media: await loadMedia(model.zip), warn: new Set() };
+  const K1 = new Map(model.q1.map(q => [q.num, q])), K2 = new Map(model.q2.map(q => [q.num, q])), K3 = new Map(model.q3.map(q => [q.num, q]));
+  const bank = { title: (model.headerLines || []).filter(t => /kiểm tra|ôn tập|đề|thi/i.test(t)).slice(0, 2).join(' – '), parts: {}, warnings: [] };
+  for (const part of an.parts) {
+    if (part.n < 1 || part.n > 3) continue;
+    const units = [];
+    for (const u of part.units) {
+      let intro = '';
+      if (u.header.length) {
+        const h0 = u.header[0];
+        if (isW(h0, 'p')) replaceInPara(h0, /\b(câu|các câu)\s*\d+\s*(đến|và|tới|-|–)\s*(câu\s*)?\d+/i, 'các câu dưới đây');
+        intro = blocksHtml(u.header, ctx);
+      }
+      const qs = [];
+      for (const q of u.qs) {
+        const els = q.els.slice();
+        if (isW(els[0], 'p')) replaceInPara(els[0], RE_QLABEL, '');
+        const item = { num: q.num };
+        if (part.n === 1) {
+          const k = K1.get(q.num) || {};
+          const info = parseOptions(q.els, an.T, an.AUTO);
+          item.key = k.key || ''; item.lock = !!k.autoLock;
+          if (!info.ok) { bank.warnings.push(`Phần I câu ${q.num}: không tách được phương án – bỏ qua câu này.`); continue; }
+          let optEls = [], opts;
+          if (info.kind === 'auto') { optEls = info.paras; opts = info.paras.map(p => inlineHtml(elKids(p), ctx)); }
+          else if (info.kind === 'text') { optEls = info.paras.map(x => x.el); opts = info.segs.map(sg => inlineHtml(sg.content, ctx)); }
+          else {
+            let t = info.cells[0]; while (t && !isW(t, 'tbl')) t = t.parentNode; optEls = [t];
+            opts = info.segs.map(sg => { const ps = sg.nodes; if (ps[0] && isW(ps[0], 'p')) replaceInPara(ps[0], /^\s*[A-D]\s*[.)]\s*/, ''); return ps.map(p => isW(p, 'p') ? inlineHtml(elKids(p), ctx) : blockHtml(p, ctx)).join(' '); });
+          }
+          item.stem = blocksHtml(els.filter(e => !optEls.includes(e)), ctx);
+          item.opts = opts.map(o => o.replace(/^(\s|<span class="otab"> <\/span>)+|(\s|<span class="otab"> <\/span>)+$/g, ''));
+          if (!item.key) bank.warnings.push(`Phần I câu ${q.num}: chưa có đáp án – bỏ qua câu này.`);
+        } else if (part.n === 2) {
+          const k = K2.get(q.num) || {};
+          const items = els.filter(e => isW(e, 'p') && RE_ITEM.test(an.T.get(e)));
+          if (items.length !== 4) { bank.warnings.push(`Phần II câu ${q.num}: không đủ 4 ý a), b), c), d) – bỏ qua.`); continue; }
+          items.forEach(p => replaceInPara(p, /^\s*[a-d]\s*[).]\s*/, ''));
+          item.stem = blocksHtml(els.filter(e => !items.includes(e)), ctx);
+          item.items = items.map(p => inlineHtml(elKids(p), ctx));
+          item.key = k.key || null;
+          if (!item.key || item.key.some(v => !v)) { bank.warnings.push(`Phần II câu ${q.num}: thiếu đáp án – bỏ qua.`); item.key = null; }
+        } else {
+          const k = K3.get(q.num) || {};
+          item.stem = blocksHtml(els, ctx);
+          item.key = k.key || '';
+          if (!item.key) bank.warnings.push(`Phần III câu ${q.num}: chưa có đáp án – bỏ qua.`);
+        }
+        if (part.n === 1 ? !item.key : part.n === 2 ? !item.key : !item.key) continue;
+        qs.push(item);
+      }
+      if (qs.length) units.push({ intro, qs });
+    }
+    bank.parts[part.n] = { units, count: units.reduce((s, u) => s + u.qs.length, 0) };
+  }
+  bank.warnings.push(...ctx.warn);
+  return bank;
+}
+
+/* ---------- Hiển thị câu hỏi (dùng chung giáo viên xem trước / học sinh làm bài) ---------- */
+const OL_PARTS = { 1: 'Phần I – Trắc nghiệm nhiều lựa chọn', 2: 'Phần II – Trắc nghiệm đúng sai', 3: 'Phần III – Trả lời ngắn' };
+function qHtml(part, q, i, ans, review) {
+  // ans: câu trả lời của học sinh; review: {right, key} khi được xem đáp án
+  let h = `<div class="oq" id="oq${i}">${q.intro ? `<div class="ointro">${q.intro}</div>` : ''}<div class="ostem"><b class="onum">Câu ${i + 1}.</b> ${q.stem}</div>`;
+  if (part === 1) {
+    h += '<div class="oopts">' + q.opts.map((o, k) => {
+      const L = 'ABCD'[k], on = ans === L;
+      const cls = review ? (review.key === L ? ' okey' : on ? ' owrong' : '') : '';
+      return `<button type="button" class="oopt${on ? ' on' : ''}${cls}" data-q="${i}" data-v="${L}"><span class="olab">${L}</span><span class="otxt">${o}</span></button>`;
+    }).join('') + '</div>';
+  } else if (part === 2) {
+    h += '<div class="oitems">' + q.items.map((it, k) => {
+      const v = (ans || [])[k] || '';
+      const kv = review && review.key ? review.key[k] : null;
+      const b = (val, lab) => `<button type="button" class="ods${v === val ? ' on' : ''}${kv ? (kv === val ? ' okey' : v === val ? ' owrong' : '') : ''}" data-q="${i}" data-k="${k}" data-v="${val}">${lab}</button>`;
+      return `<div class="oitem"><span class="otxt"><b>${'abcd'[k]})</b> ${it}</span><span class="odsw">${b('Đ', 'Đúng')}${b('S', 'Sai')}</span></div>`;
+    }).join('') + '</div>';
+  } else {
+    h += `<div class="osa"><label>Đáp số: <input type="text" inputmode="decimal" maxlength="4" class="oin${review ? (review.right ? ' okey' : ' owrong') : ''}" data-q="${i}" value="${escH(ans || '')}" placeholder="vd: 1,25" ${review ? 'disabled' : ''}></label>${review && review.key ? ` <span class="okeytxt">Đáp án: <b>${escH(review.key)}</b></span>` : ''}<div class="small mute">Tối đa 4 kí tự, gồm chữ số, dấu phẩy và dấu trừ.</div></div>`;
+  }
+  return h + '</div>';
+}
+
+/* ============================================================
+   GIÁO VIÊN – tab "Luyện online"
+   ============================================================ */
+const OL = { bank: null, url: '', key: '', base: '', tests: [] };
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+const scriptUrl = s => !s ? '' : /^https?:/.test(s) ? s : `https://script.google.com/macros/s/${s}/exec`;
+async function olCall(url, body, tries = 3) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' });
+      const j = await r.json();
+      if (!j.ok) { const e = new Error(j.error || 'Máy chủ báo lỗi'); e.server = true; throw e; }
+      return j;
+    } catch (e) {
+      last = e; if (e.server) throw e;
+      await sleep(700 * (i + 1) + Math.random() * 800);
+    }
+  }
+  throw new Error('Không kết nối được máy chủ (kiểm tra mạng). ' + (last && last.message || ''));
+}
+function olInitTeacher() {
+  if (!$('t-online')) return;
+  OL.key = lsGet('tdcp:olKey');
+  if (!OL.key) { OL.key = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); lsSet('tdcp:olKey', OL.key); }
+  OL.url = lsGet('tdcp:olUrl');
+  const loc = location.href.split(/[?#]/)[0];
+  OL.base = lsGet('tdcp:olBase') || (/^https?:/.test(loc) && !/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.host) ? loc : '');
+  $('olUrl').value = OL.url; $('olKey').value = OL.key; $('olBase').value = OL.base;
+  $('olKey').addEventListener('change', () => { OL.key = $('olKey').value.trim(); lsSet('tdcp:olKey', OL.key); });
+  $('olBase').addEventListener('change', () => { OL.base = $('olBase').value.trim(); lsSet('tdcp:olBase', OL.base); olRenderList(); });
+  $('olConnect').addEventListener('click', olConnect);
+  $('olCopyCode').addEventListener('click', async () => { try { await navigator.clipboard.writeText(gasCode()); toast('Đã sao chép mã máy chủ – dán vào Apps Script.'); } catch (e) { toast('Không sao chép được – dùng nút Tải mã.'); } });
+  $('olDlCode').addEventListener('click', () => saveFile('Code.gs.txt', new Blob([gasCode()], { type: 'text/plain' })));
+  $('olDrop').addEventListener('click', () => $('olDocx').click());
+  $('olDrop').addEventListener('dragover', e => { e.preventDefault(); $('olDrop').classList.add('hover'); });
+  $('olDrop').addEventListener('dragleave', () => $('olDrop').classList.remove('hover'));
+  $('olDrop').addEventListener('drop', e => { e.preventDefault(); $('olDrop').classList.remove('hover'); if (e.dataTransfer.files[0]) olLoadDocx(e.dataTransfer.files[0]); });
+  $('olDocx').addEventListener('change', e => { if (e.target.files[0]) olLoadDocx(e.target.files[0]); e.target.value = ''; });
+  $('olPart').addEventListener('change', olPartChanged);
+  $('olPrevBtn').addEventListener('click', olPreview);
+  $('olCreate').addEventListener('click', olCreate);
+  $('olRefresh').addEventListener('click', olRefresh);
+  $('olList').addEventListener('click', olListClick);
+  $('olList').addEventListener('change', olListChange);
+  if (OL.url) olStatus('Đã lưu địa chỉ máy chủ. Bấm “Kết nối” để kiểm tra.', '');
+  if (/claude\.ai|claudeusercontent/.test(location.host)) $('olStatus').insertAdjacentHTML('beforebegin', '<div class="msg warn">Trang trong Claude có thể bị chặn kết nối tới Google. Hãy dùng mục này trên app đã cài (địa chỉ github.io).</div>');
+}
+const gasCode = () => GAS_CODE.replace('__ADMIN_KEY__', OL.key);
+function olStatus(t, cls) { $('olStatus').innerHTML = t; $('olStatus').className = 'small ' + (cls || ''); }
+async function olConnect() {
+  const u = $('olUrl').value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1)/.test(u)) return olStatus('Địa chỉ phải có dạng https://script.google.com/macros/s/…/exec (lấy ở bước Triển khai).', 'bad');
+  OL.url = u.replace(/\/exec.*$/, '/exec'); lsSet('tdcp:olUrl', OL.url);
+  olStatus('<span class="busy"></span> Đang kết nối…');
+  try {
+    const r = await olCall(OL.url, { action: 'ping', key: OL.key });
+    olStatus(`✔ Đã kết nối với Google Sheet “${escH(r.sheetName)}”. <a href="${escH(r.sheetUrl)}" target="_blank" rel="noopener">Mở Sheet</a>`, 'okt');
+    OL.sheetUrl = r.sheetUrl; olRefresh();
+  } catch (e) { olStatus('✖ ' + escH(e.message) + (e.server ? '' : ' – Kiểm tra lại địa chỉ, và ở bước Triển khai đã chọn “Ai có quyền truy cập: Bất kỳ ai”.'), 'bad'); }
+}
+async function olLoadDocx(f) {
+  $('olBankInfo').innerHTML = '<span class="busy"></span> Đang đọc đề…'; $('olCfg').classList.add('hidden');
+  try {
+    OL.bank = await buildBank(await f.arrayBuffer());
+    const P = OL.bank.parts, cnt = n => P[n] ? P[n].count : 0;
+    $('olBankInfo').innerHTML = `<div class="msg ok">Đọc được: <b>Phần I: ${cnt(1)} câu</b> · <b>Phần II: ${cnt(2)} câu</b> · <b>Phần III: ${cnt(3)} câu</b> (câu có đáp án).</div>` +
+      (OL.bank.warnings.length ? `<div class="msg warn">${OL.bank.warnings.slice(0, 8).map(escH).join('<br>')}${OL.bank.warnings.length > 8 ? '<br>…' : ''}</div>` : '');
+    const sel = $('olPart'); sel.innerHTML = [1, 2, 3].filter(n => cnt(n)).map(n => `<option value="${n}">${OL_PARTS[n]} (${cnt(n)} câu)</option>`).join('');
+    if (!sel.options.length) { $('olBankInfo').innerHTML += '<div class="msg bad">Không có câu nào dùng được.</div>'; return; }
+    $('olTitle').value = (f.name.replace(/\.docx$/i, '').replace(/_/g, ' ')).slice(0, 80);
+    olPartChanged(); $('olCfg').classList.remove('hidden'); $('olPreview').classList.add('hidden');
+  } catch (e) { console.error(e); $('olBankInfo').innerHTML = `<div class="msg bad">${escH(e.message || e)}</div>`; }
+}
+function olPartChanged() {
+  const n = +$('olPart').value, P = OL.bank.parts[n];
+  $('olN').max = P.count; $('olN').value = Math.min(P.count, n === 1 ? 10 : n === 2 ? 4 : 6);
+  $('olMin').value = n === 1 ? 15 : n === 2 ? 15 : 20;
+  $('olPoolNote').textContent = `/ ${P.count} câu trong đề`;
+  $('olShufOptRow').classList.toggle('hidden', n !== 1);
+  if (!$('olPreview').classList.contains('hidden')) olPreview();
+}
+function olPreview() {
+  const n = +$('olPart').value, P = OL.bank.parts[n]; let i = 0, h = `<h3>Xem trước: ${OL_PARTS[n]} – toàn bộ ${P.count} câu</h3><div class="small mute">Học sinh sẽ được chọn ngẫu nhiên ${$('olN').value} câu. Đáp án đúng tô xanh (chỉ giáo viên thấy).</div>`;
+  for (const u of P.units) u.qs.forEach((q, j) => { h += qHtml(n, { ...q, intro: j ? '' : u.intro }, i++, null, { key: n === 3 ? q.key : q.key, right: true }); });
+  $('olPreview').innerHTML = `<div class="olq">${h}</div>`; $('olPreview').classList.remove('hidden');
+}
+async function olCreate() {
+  if (!OL.url) return toast('Kết nối Google Sheet ở bước 1 trước.', 4000);
+  const n = +$('olPart').value, P = OL.bank.parts[n];
+  const body = {
+    action: 'create', key: OL.key, title: $('olTitle').value.trim() || 'Luyện tập',
+    n: Math.max(1, Math.min(+$('olN').value || P.count, P.count)), minutes: Math.max(1, +$('olMin').value || 15),
+    open: $('olOpen').checked, showScore: $('olShowScore').checked, showKey: $('olShowKey').checked, retry: $('olRetry').checked,
+    bank: { part: n, units: P.units, shuffleOpt: $('olShufOpt').checked, keepOrder: !$('olShufQ').checked },
+  };
+  const b = $('olCreate'); b.disabled = true; b.innerHTML = '<span class="busy"></span> Đang tạo…';
+  try {
+    const r = await olCall(OL.url, body, 2);
+    toast(`Đã tạo bài luyện mã ${r.code}.`, 3000);
+    await olRefresh(r.code);
+  } catch (e) { toast('Không tạo được: ' + e.message, 6000); }
+  finally { b.disabled = false; b.textContent = '🚀 Tạo bài luyện'; }
+}
+const stuLink = t => OL.base ? `${OL.base}?lt=${t.code}&s=${encodeURIComponent((/\/macros\/s\/([\w-]+)\/exec/.exec(OL.url) || [])[1] || OL.url)}` : '';
+async function olRefresh(hl) {
+  if (!OL.url) return;
+  $('olList').innerHTML = '<span class="busy"></span> Đang tải…';
+  try {
+    const r = await olCall(OL.url, { action: 'list', key: OL.key });
+    OL.tests = r.tests.reverse(); OL.sheetUrl = r.sheetUrl; OL.hl = hl;
+    olRenderList();
+  } catch (e) { $('olList').innerHTML = `<div class="msg bad">${escH(e.message)}</div>`; }
+}
+function olRenderList() {
+  if (!OL.tests) return;
+  const P = ['', 'Phần I', 'Phần II', 'Phần III'];
+  $('olList').innerHTML = (OL.sheetUrl ? `<div class="small" style="margin-bottom:6px"><a href="${escH(OL.sheetUrl)}" target="_blank" rel="noopener">📊 Mở Google Sheet kết quả</a></div>` : '') +
+    (!OL.base ? '<div class="msg warn">Nhập <b>Địa chỉ app cho học sinh</b> ở bước 1 (địa chỉ github.io của app) để tạo link gửi học sinh.</div>' : '') +
+    (OL.tests.length ? OL.tests.map((t, i) => {
+      const sw = (k, lab) => `<label class="olsw"><input type="checkbox" data-i="${i}" data-k="${k}" ${t[k] ? 'checked' : ''}> ${lab}</label>`;
+      const link = stuLink(t);
+      return `<div class="olt${OL.hl === t.code ? ' hl' : ''}"><div class="row" style="justify-content:space-between"><div><b>${escH(t.title)}</b> <span class="pill">${t.code}</span><div class="small mute">${P[t.part]} · ${t.n} câu (đề có ${t.pool}) · ${t.minutes} phút · tạo ${escH(t.created)} · <b>${t.count}</b> bài nộp</div></div></div>
+        <div class="row" style="margin-top:6px">${sw('open', 'Mở cho làm')}${sw('showScore', 'Cho xem điểm')}${sw('showKey', 'Cho xem đáp án')}${sw('retry', 'Được làm lại')}</div>
+        ${link ? `<div class="row" style="margin-top:6px"><input class="ollink" readonly value="${escH(link)}"><button class="btn sm" data-act="copy" data-i="${i}">📋 Sao chép link</button>${navigator.share ? `<button class="btn sm" data-act="share" data-i="${i}">📤 Gửi</button>` : ''}</div>` : ''}
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="res" data-i="${i}">📊 Xem kết quả</button><button class="btn sm" data-act="xlsx" data-i="${i}">⬇ Excel</button><span class="confirm"><button class="btn sm danger" data-act="del" data-i="${i}">Xoá</button></span></div>
+        <div class="olres" id="olres${i}"></div></div>`;
+    }).join('') : '<div class="small mute">Chưa có bài luyện nào.</div>');
+}
+async function olListChange(ev) {
+  const c = ev.target.closest('input[data-k]'); if (!c) return;
+  const t = OL.tests[+c.dataset.i], k = c.dataset.k;
+  try { await olCall(OL.url, { action: 'update', key: OL.key, code: t.code, [k]: c.checked }); t[k] = c.checked; toast('Đã cập nhật.'); }
+  catch (e) { c.checked = !c.checked; toast('Không cập nhật được: ' + e.message, 5000); }
+}
+async function olListClick(ev) {
+  const b = ev.target.closest('button[data-act]'); if (!b) return;
+  const t = OL.tests[+b.dataset.i], act = b.dataset.act;
+  if (act === 'copy') { const l = stuLink(t); try { await navigator.clipboard.writeText(l); toast('Đã sao chép link – gửi cho học sinh qua Zalo.'); } catch (e) { b.previousElementSibling.select(); toast('Bấm giữ ô link để sao chép.'); } }
+  else if (act === 'share') { try { await navigator.share({ title: t.title, text: `Luyện tập: ${t.title}`, url: stuLink(t) }); } catch (e) { } }
+  else if (act === 'del') {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Xoá'; }, 4000); return; }
+    try { await olCall(OL.url, { action: 'remove', key: OL.key, code: t.code }); toast('Đã xoá bài luyện (kết quả vẫn còn trong Sheet).'); olRefresh(); } catch (e) { toast(e.message, 5000); }
+  } else if (act === 'res' || act === 'xlsx') {
+    const box = $('olres' + b.dataset.i); box.innerHTML = '<span class="busy"></span>';
+    try {
+      const r = await olCall(OL.url, { action: 'results', key: OL.key, code: t.code });
+      const head = r.head.slice(0, 9);
+      if (act === 'xlsx') {
+        box.innerHTML = '';
+        const rows = [[`${t.title} (mã ${t.code})`], head, ...r.rows.map(x => x.slice(0, 9).map((v, j) => j === 5 ? (parseFloat(String(v).replace(',', '.')) || v) : v))];
+        saveFile(`Luyen_tap_${t.code}_${slug(t.title)}.xlsx`, await makeXlsx([{ name: 'Kết quả', rows, widths: [5, 18, 26, 8, 10, 10, 14, 8, 60], styleFn: (ri, ci) => ri < 2 ? 2 : 3 }]));
+        return;
+      }
+      box.innerHTML = r.rows.length ? `<div class="scroll"><table class="tbl"><tr>${head.slice(0, 8).map(h => `<th>${escH(h)}</th>`).join('')}</tr>${r.rows.map(x => `<tr>${x.slice(0, 8).map(v => `<td>${escH(v)}</td>`).join('')}</tr>`).join('')}</table></div>` : '<div class="small mute">Chưa có học sinh nộp bài.</div>';
+    } catch (e) { box.innerHTML = `<div class="msg bad">${escH(e.message)}</div>`; }
+  }
+}
+
+/* ============================================================
+   HỌC SINH – làm bài (link ?lt=MÃ&s=…)
+   ============================================================ */
+const ST = { code: '', url: '', att: null, qs: [], part: 1, ans: [], endAt: 0, timer: 0, info: null, sending: false };
+async function stInit() {
+  const P = new URLSearchParams(location.search);
+  ST.code = (P.get('lt') || '').toUpperCase(); ST.url = scriptUrl(P.get('s') || '');
+  document.title = 'Luyện tập online'; const h1 = document.querySelector('header h1'); if (h1) h1.textContent = 'Luyện tập online';
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-student'));
+  $('stStartBtn').addEventListener('click', stStart);
+  $('stSubmit').addEventListener('click', () => stSubmit(false));
+  $('stSubmit2').addEventListener('click', () => stSubmit(false));
+  $('stQs').addEventListener('click', stClick);
+  $('stQs').addEventListener('input', stInput);
+  $('stNav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) $('oq' + b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  try { const s = JSON.parse(lsGet('tdcp:stu') || '{}'); $('stName').value = s.name || ''; $('stCls').value = s.cls || ''; } catch (e) { }
+  if (!ST.code || !ST.url) { $('stInfo').innerHTML = '<div class="msg bad">Link không đúng. Hỏi lại thầy/cô link làm bài.</div>'; return; }
+  const saved = lsGet('tdcp:att:' + ST.code);
+  try {
+    if (saved) {
+      const r = await olCall(ST.url, { action: 'resume', attempt: saved });
+      olCall(ST.url, { action: 'info', code: ST.code }).then(x => { ST.info = x; }).catch(() => { });
+      if (r.submitted !== undefined) return stShowResult(r);
+      return stBegin(r);
+    }
+  } catch (e) { console.warn(e); }
+  await stInfo();
+}
+async function stInfo() {
+  $('stInfo').innerHTML = '<span class="busy"></span> Đang tải…';
+  try {
+    const r = await olCall(ST.url, { action: 'info', code: ST.code }); ST.info = r;
+    $('stTitle').textContent = r.title;
+    $('stInfo').innerHTML = `<div class="olmeta">${OL_PARTS[r.part]}<br><b>${r.n} câu</b> · thời gian <b>${r.minutes} phút</b></div>` + (r.open ? '' : '<div class="msg warn">Bài luyện đang khoá. Chờ thầy/cô mở rồi tải lại trang.</div>');
+    $('stStart').classList.toggle('hidden', !r.open);
+  } catch (e) { $('stInfo').innerHTML = `<div class="msg bad">${escH(e.message)}</div>`; }
+}
+async function stStart() {
+  const name = $('stName').value.trim(), cls = $('stCls').value.trim();
+  if (name.length < 2) return toast('Nhập họ và tên.'); if (!cls) return toast('Nhập lớp.');
+  lsSet('tdcp:stu', JSON.stringify({ name, cls }));
+  const b = $('stStartBtn'); b.disabled = true; b.innerHTML = '<span class="busy"></span> Đang lấy đề…';
+  try { const r = await olCall(ST.url, { action: 'start', code: ST.code, name, cls }); lsSet('tdcp:att:' + ST.code, r.attempt); stBegin(r); }
+  catch (e) { toast(e.message, 6000); }
+  finally { b.disabled = false; b.textContent = 'Bắt đầu làm bài'; }
+}
+function stBegin(r) {
+  ST.att = r.attempt; ST.qs = r.questions; ST.part = r.part;
+  $('stTitle').textContent = r.title;
+  try { ST.ans = JSON.parse(lsGet('tdcp:ans:' + ST.att) || 'null') || []; } catch (e) { ST.ans = []; }
+  while (ST.ans.length < ST.qs.length) ST.ans.push(ST.part === 2 ? ['', '', '', ''] : '');
+  $('stStart').classList.add('hidden'); $('stInfo').innerHTML = ''; $('stResult').classList.add('hidden');
+  $('stQuiz').classList.remove('hidden');
+  $('stQs').innerHTML = `<h3 class="olph">${OL_PARTS[ST.part]}</h3>` + ST.qs.map((q, i) => qHtml(ST.part, q, i, ST.ans[i], null)).join('');
+  ST.endAt = Date.now() + r.remain * 1000;
+  clearInterval(ST.timer); ST.timer = setInterval(stTick, 500); stTick(); stProgress();
+}
+function stTick() {
+  const s = Math.max(0, Math.round((ST.endAt - Date.now()) / 1000));
+  $('stTime').textContent = `⏱ ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  $('stTime').classList.toggle('late', s <= 60);
+  if (s === 0 && !ST.sending && !ST.done) { clearInterval(ST.timer); toast('Hết giờ – tự động nộp bài.', 4000); stSubmit(true); }
+}
+const answered = a => Array.isArray(a) ? a.some(Boolean) : !!a;
+function stProgress() {
+  const n = ST.ans.filter(answered).length;
+  $('stProg').textContent = `Đã làm ${n}/${ST.qs.length}`;
+  $('stNav').innerHTML = ST.qs.map((q, i) => `<button type="button" data-go="${i}" class="${answered(ST.ans[i]) ? 'done' : ''}">${i + 1}</button>`).join('');
+  lsSet('tdcp:ans:' + ST.att, JSON.stringify(ST.ans));
+}
+function stClick(ev) {
+  if (ST.done) return;
+  const b = ev.target.closest('button[data-q]'); if (!b) return;
+  const i = +b.dataset.q;
+  if (ST.part === 1) { ST.ans[i] = ST.ans[i] === b.dataset.v ? '' : b.dataset.v; b.parentNode.querySelectorAll('.oopt').forEach(x => x.classList.toggle('on', x.dataset.v === ST.ans[i])); }
+  else { const k = +b.dataset.k; ST.ans[i][k] = ST.ans[i][k] === b.dataset.v ? '' : b.dataset.v; b.parentNode.querySelectorAll('.ods').forEach(x => x.classList.toggle('on', x.dataset.v === ST.ans[i][k])); }
+  stProgress();
+}
+function stInput(ev) {
+  const t = ev.target; if (!t.classList.contains('oin')) return;
+  const v = t.value.replace(/\./g, ',').replace(/[^\d,\-]/g, '').slice(0, 4);
+  if (v !== t.value) t.value = v;
+  ST.ans[+t.dataset.q] = v; stProgress();
+}
+async function stSubmit(auto) {
+  if (ST.sending || ST.done) return;
+  const left = ST.ans.filter(a => !answered(a)).length;
+  if (!auto && !confirm(left ? `Còn ${left} câu chưa làm. Vẫn nộp bài?` : 'Nộp bài?')) return;
+  ST.sending = true; const bs = [$('stSubmit'), $('stSubmit2')]; bs.forEach(b => { b.disabled = true; b.innerHTML = '<span class="busy"></span> Đang nộp…'; });
+  try {
+    const r = await olCall(ST.url, { action: 'submit', attempt: ST.att, answers: ST.ans }, 5);
+    ST.done = true; clearInterval(ST.timer);
+    stShowResult(r);
+  } catch (e) { toast('Chưa nộp được: ' + e.message + ' – kiểm tra mạng rồi bấm Nộp bài lại. Bài làm vẫn được giữ trên máy.', 8000); }
+  finally { ST.sending = false; bs.forEach(b => { b.disabled = false; b.textContent = '📨 Nộp bài'; }); }
+}
+function stShowResult(r) {
+  ST.done = true; clearInterval(ST.timer);
+  $('stQuiz').classList.add('hidden'); $('stStart').classList.add('hidden');
+  const box = $('stResult'); box.classList.remove('hidden');
+  if (!r.submitted) { box.innerHTML = '<div class="card">Bài chưa nộp.</div>'; return; }
+  let h = `<div class="card"><h2>✔ Đã nộp bài</h2><div>${escH(r.name || '')}${r.cls ? ' – lớp ' + escH(r.cls) : ''}</div>`;
+  if (r.showScore && r.score !== undefined) h += `<div class="olscore">${String(r.score).replace('.', ',')} <span>điểm</span></div><div>Đúng ${r.right}/${r.n} câu${r.part === 2 ? ' (đúng cả 4 ý)' : ''}</div>`;
+  else h += '<p>Thầy/cô sẽ công bố điểm sau.</p>';
+  h += `<div class="row" style="margin-top:10px"><button class="btn" id="stReload">↻ Xem lại kết quả</button>${ST.info && ST.info.retry ? '<button class="btn pri" id="stAgain">Làm lượt mới</button>' : ''}</div></div>`;
+  if (r.showKey && r.questions) {
+    h += `<div class="card olq"><h3>Đáp án và bài làm</h3>` + r.questions.map((q, i) => {
+      const d = r.detail[i] || {}; const a = (r.answers || [])[i];
+      return qHtml(r.part, q, i, a, { key: r.part === 2 ? String(d.k || '').split('') : d.k, right: d.ok });
+    }).join('') + '</div>';
+  } else if (r.showScore) h += '';
+  box.innerHTML = h;
+  $('stReload').onclick = async () => { try { const x = await olCall(ST.url, { action: 'result', attempt: lsGet('tdcp:att:' + ST.code) }); stShowResult(x); toast('Đã cập nhật.'); } catch (e) { toast(e.message, 5000); } };
+  if ($('stAgain')) $('stAgain').onclick = () => { lsSet('tdcp:att:' + ST.code, ''); ST.done = false; ST.att = null; box.classList.add('hidden'); stInfo(); $('stStart').classList.remove('hidden'); };
+}
+
+if (document.body.classList.contains('student')) stInit(); else olInitTeacher();
 
 </script>
 <script>
